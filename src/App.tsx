@@ -372,14 +372,15 @@ function AboutScreen() {
     ['Kpoh Mary', 'Revenue Collector'],
   ];
   return <div className="screen-stack about-screen about-redesign">
-    <section className="about-hero about-hero-reference">
-      <div className="about-reference-orb about-reference-orb--top" />
-      <div className="about-reference-orb about-reference-orb--bottom" />
-      <div className="about-reference-content">
-        <div className="about-reference-logo"><img src={logoPath} alt="Tsrukpe-Tota Water and Sanitation logo" /></div>
-        <h1>About Tsrukpe-Tota<br />WATSAN</h1>
-        <p>Serving the Tsrukpe-Tota community<br className="about-reference-break" /> with safe, reliable water and sanitation<br className="about-reference-break" /> services</p>
+    <section className="about-hero">
+      <div className="about-hero-copy">
+        <span className="about-kicker"><span /> COMMUNITY WATER &amp; SANITATION</span>
+        <h1>Serving our community.<br /><em>Protecting every drop.</em></h1>
+        <p>Working together to manage reliable water services and promote a cleaner, healthier Tsrukpe-Tota.</p>
+        <div className="about-hero-meta"><span><ShieldCheck size={16} /> Community-led service</span><span><Info size={16} /> Local accountability</span></div>
       </div>
+      <div className="about-hero-mark"><img src={logoPath} alt="Tsrukpe-Tota WATSAN emblem" /><span>TSRUKPE-TOTA<br />WATER &amp; SANITATION</span></div>
+      <div className="about-hero-wave" />
     </section>
 
     <section className="about-intro-grid about-who-card about-interactive-card" role="button" tabIndex={0} aria-label="Open Who We Are details" onClick={() => openAboutCard('WHO WE ARE','Water services, managed with community at heart.','Tsrukpe-Tota Water and Sanitation (WATSAN) is a community-based organization responsible for managing and delivering water supply and sanitation services to residents of Tsrukpe-Tota.','Our work is rooted in service, responsible management and the belief that access to safe water and a clean environment supports the wellbeing and development of our whole community.')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openAboutCard('WHO WE ARE','Water services, managed with community at heart.','Tsrukpe-Tota Water and Sanitation (WATSAN) is a community-based organization responsible for managing and delivering water supply and sanitation services to residents of Tsrukpe-Tota.','Our work is rooted in service, responsible management and the belief that access to safe water and a clean environment supports the wellbeing and development of our whole community.'); } }}>
