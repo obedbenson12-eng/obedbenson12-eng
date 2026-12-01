@@ -69,7 +69,7 @@ function WatsanMark({ compact = false }: { compact?: boolean }) {
 function App() {
   const [session, setSession] = useState<PortalSession | null>(() => {
     try {
-      const saved = sessionStorage.getItem('watsan_customer_session');
+      const saved = localStorage.getItem('watsan_customer_session') || sessionStorage.getItem('watsan_customer_session');
       if (!saved) return null;
       const parsed = JSON.parse(saved) as PortalSession;
       return new Date(parsed.expiresAt).getTime() > Date.now() ? parsed : null;
@@ -227,7 +227,9 @@ function App() {
   const navigate = (next: Screen) => { setScreen(next); setDrawerOpen(false); };
   const showToast = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 2800); };
   const handleLogin = (nextSession: PortalSession) => {
-    sessionStorage.setItem('watsan_customer_session', JSON.stringify(nextSession));
+    localStorage.setItem('watsan_customer_session', JSON.stringify(nextSession));
+    localStorage.removeItem('watsan_customer_session');
+    sessionStorage.removeItem('watsan_customer_session');
     setSession(nextSession);
     setModal(null);
     setScreen('home');
@@ -591,13 +593,13 @@ function SecurityScreen({ session, customer, signOut }: { session: PortalSession
   const reportHref = `mailto:watsancommitteetsrukpetota@gmail.com?subject=Suspicious%20account%20activity&body=${encodeURIComponent(`Hello WATSAN, I want to report suspicious activity on my customer account. Meter number: ${session.meterNumber}. Please contact me to verify my identity.`)}`;
   return <div className="screen-stack">
     <PageIntro eyebrow="ACCOUNT PROTECTION" title="Security & privacy" copy="Understand how your account is protected and manage access on this device." />
-    <section className="security-status-card"><div className="security-status-icon"><ShieldCheck size={23}/></div><div><strong>OTP-protected access</strong><p>Your account is accessed using a one-time verification code sent to the mobile number entered during sign-in.</p></div></section>
+    <section className="security-status-card"><div className="security-status-icon"><ShieldCheck size={23}/></div><div><strong>Remembered device access</strong><p>Your account is verified once on this device. You can return using your meter number without requesting another code for 90 days. A new device or cleared browser storage requires OTP verification.</p></div></section>
     <section className="profile-details-card">
       <div className="profile-detail-row"><span>Verification phone</span><strong>{phone}</strong></div>
       <div className="profile-detail-row"><span>Current session</span><strong>Signed in on this device</strong></div>
       <div className="profile-detail-row"><span>Session expiry</span><strong>{Number.isNaN(expiry.getTime()) ? 'Not available' : expiry.toLocaleString('en-GH')}</strong></div>
       <div className="profile-detail-row"><span>Password</span><strong>Not used — OTP login</strong></div>
-      <p className="settings-note">This portal currently shows the session active in this browser only. It does not yet provide a list of other devices or a remote “sign out all devices” control.</p>
+      <p className="settings-note">This device is remembered for up to 90 days. Signing out removes its saved access. A different device must complete OTP verification.</p>
     </section>
     <div className="security-actions">
       <button className="setting-row" onClick={exportAccountData}><span><Download size={18}/></span><strong>Download available account information</strong><ChevronRight size={17}/></button>
