@@ -123,7 +123,7 @@ function App() {
             showToast('Test payment not confirmed. No account records were changed.');
           }
         } else {
-          const result = await verifyCustomerPayment({ meterNumber: session.meterNumber, sessionToken: session.token, reference });
+          const result = await verifyCustomerPayment({ meterNumber: session.meterNumber, reference });
           if (result.verified) {
             showToast(result.status === 'already_recorded' ? 'Payment already recorded' : 'Payment confirmed successfully');
             await loadCustomerData(session);
@@ -235,7 +235,7 @@ function App() {
   };
   const signOut = async () => {
     if (session && !session.isDemo) {
-      try { await logoutCustomerPortal({ meterNumber: session.meterNumber, sessionToken: session.token }); } catch (error) { console.warn('Session revocation failed', error); }
+      // Meter access is activation-based; signing out clears this device's saved meter.
     }
     localStorage.removeItem('watsan_customer_session');
     sessionStorage.removeItem('watsan_customer_session');
@@ -284,7 +284,7 @@ function App() {
         return true;
       }
       if (requestedAmount > account.balance + 0.001) { showToast('The amount is higher than your current account balance. Refresh your account and try again.'); return false; }
-      const result = await initializeCustomerPayment({ meterNumber: session.meterNumber, sessionToken: session.token, amount: requestedAmount });
+      const result = await initializeCustomerPayment({ meterNumber: session.meterNumber, amount: requestedAmount });
       if (!result.success || !result.authorizationUrl) { showToast(result.error || 'Payment could not be started'); return false; }
       window.location.assign(result.authorizationUrl);
       return true;
@@ -593,13 +593,13 @@ function SecurityScreen({ session, customer, signOut }: { session: PortalSession
   const reportHref = `mailto:watsancommitteetsrukpetota@gmail.com?subject=Suspicious%20account%20activity&body=${encodeURIComponent(`Hello WATSAN, I want to report suspicious activity on my customer account. Meter number: ${session.meterNumber}. Please contact me to verify my identity.`)}`;
   return <div className="screen-stack">
     <PageIntro eyebrow="ACCOUNT PROTECTION" title="Security & privacy" copy="Understand how your account is protected and manage access on this device." />
-    <section className="security-status-card"><div className="security-status-icon"><ShieldCheck size={23}/></div><div><strong>Remembered device access</strong><p>Your account is verified once on this device. You can return using your meter number without requesting another code for 90 days. A new device or cleared browser storage requires OTP verification.</p></div></section>
+    <section className="security-status-card"><div className="security-status-icon"><ShieldCheck size={23}/></div><div><strong>Remembered device access</strong><p>Your meter is activated after one-time phone verification. You can access this account again using the meter number. Signing out removes the saved meter number from this device.</p></div></section>
     <section className="profile-details-card">
       <div className="profile-detail-row"><span>Verification phone</span><strong>{phone}</strong></div>
       <div className="profile-detail-row"><span>Current session</span><strong>Signed in on this device</strong></div>
-      <div className="profile-detail-row"><span>Session expiry</span><strong>{Number.isNaN(expiry.getTime()) ? 'Not available' : expiry.toLocaleString('en-GH')}</strong></div>
+      <div className="profile-detail-row"><span>Session expiry</span><strong>{session.expiresAt.startsWith('9999-') ? 'No expiry' : Number.isNaN(expiry.getTime()) ? 'Not available' : expiry.toLocaleString('en-GH')}</strong></div>
       <div className="profile-detail-row"><span>Password</span><strong>Not used — OTP login</strong></div>
-      <p className="settings-note">This device is remembered for up to 90 days. Signing out removes its saved access. A different device must complete OTP verification.</p>
+      <p className="settings-note">This meter remains activated after one-time verification. Signing out removes the saved meter number from this device; entering it again restores access.</p>
     </section>
     <div className="security-actions">
       <button className="setting-row" onClick={exportAccountData}><span><Download size={18}/></span><strong>Download available account information</strong><ChevronRight size={17}/></button>
