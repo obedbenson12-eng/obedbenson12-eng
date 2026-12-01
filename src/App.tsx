@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { accessCustomerByMeter, sendCustomerOtp, verifyCustomerOtp, getCustomerPortalData, logoutCustomerPortal, initializeCustomerPayment, verifyCustomerPayment, initializeDemoPayment, verifyDemoPayment } from '@/lib/zite';
+import { accessCustomerByMeter, sendCustomerOtp, verifyCustomerOtp, getCustomerPortalData, initializeCustomerPayment, verifyCustomerPayment, initializeDemoPayment, verifyDemoPayment } from '@/lib/zite';
 import {
   ArrowRight,
   Bell,
