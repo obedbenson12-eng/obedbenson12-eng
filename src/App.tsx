@@ -471,16 +471,21 @@ function getBillPaymentState(bill: Pick<Bill, 'amount' | 'amount_paid' | 'balanc
   const total = Math.max(0, Number(bill.amount) || 0);
   const paid = Math.max(0, Number(bill.amount_paid) || 0);
   const balance = Math.max(0, Number(bill.balance) || 0);
-  // Use the actual amounts first; fall back to the WATSAN bill-status field
-  // when older records do not contain an amount-paid value.
-  if (total > 0 && balance <= 0.009) return 'paid';
-  if (paid > 0.009 && balance > 0.009) return 'partial';
+
+  // Actual payment amounts take priority over the stored status label.
+  // A stale "Fully paid" label must never hide a positive bill balance.
+  if (total > 0) {
+    if (balance <= 0.009 || paid >= total - 0.009) return 'paid';
+    if (paid > 0.009) return 'partial';
+    return 'unpaid';
+  }
+
+  // Fall back to the status field only when no bill total is available.
   const status = String(bill.status || '').trim().toLowerCase();
   if (status.includes('partial')) return 'partial';
   if (status.includes('paid') || status.includes('complete')) return 'paid';
   return 'unpaid';
 }
-
 function openPaymentReceipt(payment: Payment, customerName: string, meterNumber: string, accountBalance: number) {
   const popup = window.open('', '_blank', 'width=760,height=850');
   if (!popup) {
