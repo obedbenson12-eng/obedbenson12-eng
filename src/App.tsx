@@ -576,7 +576,7 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
   const unreadCount = notices.filter(n => !readIds.includes(n.id)).length;
 
   return <>
-    {popup && !active && <div className="notification-live-popup" role="status">
+    {popup && <div className="notification-live-popup" role="status">
       <div className="notification-live-icon"><Bell size={19} /></div>
       <button className="notification-live-copy" onClick={() => openNotice(popup)}>
         <strong>New WATSAN notification</strong><span>{popup.title}</span><small>Tap to read the full message</small>
