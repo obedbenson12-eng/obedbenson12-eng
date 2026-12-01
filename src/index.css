@@ -5632,7 +5632,7 @@ img, svg, video, canvas { max-width: 100%; }
 .payment-total-row{margin-top:5px;padding-top:12px;border-top:1px solid #cbd9e9;color:#1e293b;font-size:12px}
 .payment-total-row strong{color:#123d79;font-size:16px}
 .payment-amount-label{display:flex;flex-direction:column;gap:7px;margin:14px 0 8px;color:#26364a;font-size:12px;font-weight:700}
-.payment-amount-input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd8e8;border-radius:11px;background:#fff;color:#172b48;font:700 17px/1.2 inherit;outline:none}
+.payment-amount-input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd8e8;border-radius:11px;background:#fff;color:#172b48;font:700 17px/1.2 Arial,sans-serif;outline:none}
 .payment-amount-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .payment-full-button{width:100%;min-height:38px;margin:0 0 12px;border:1px solid #c7d9f1;border-radius:10px;background:#edf5ff;color:#174b91;font-size:11px;font-weight:700}
 .payment-disconnected-note,.payment-empty-state{display:flex;flex-direction:column;gap:5px;margin:12px 0;padding:12px;border-radius:11px;background:#fff7ed;color:#9a3412;font-size:11px;line-height:1.5}
