@@ -242,7 +242,7 @@ function App() {
   };
 
   if (authLoading) return <div className="loading-shell"><LoaderCircle className="spin" size={30} /><span>Opening your WATSAN account…</span></div>;
-  if (!session) return <Welcome modal={modal} setModal={setModal} navigate={navigate} showToast={showToast} onLogin={handleLogin} onDemo={() => handleLogin({ meterNumber: 'DEMO-001', token: 'DEMO-ONLY', expiresAt: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString(), isDemo: true, customer: { fullName: 'Demo Customer', meterNumber: 'DEMO-001' } })} />;
+  if (!session) return <Welcome modal={modal} setModal={setModal} navigate={navigate} showToast={showToast} onLogin={handleLogin} />;
 
   const menuItems: MenuItem[] = [
     { label: 'Home', icon: Home, screen: 'home' },
@@ -291,7 +291,7 @@ function App() {
   </div>;
 }
 
-function Welcome({ modal, setModal, navigate, showToast, onLogin, onDemo }: { modal: Modal; setModal: (modal: Modal) => void; navigate: (screen: Screen) => void; showToast: (message: string) => void; onLogin: (session: PortalSession) => void; onDemo: () => void }) {
+function Welcome({ modal, setModal, navigate, showToast, onLogin }: { modal: Modal; setModal: (modal: Modal) => void; navigate: (screen: Screen) => void; showToast: (message: string) => void; onLogin: (session: PortalSession) => void }) {
   return <div className="app-shell welcome-shell watsan-login-reference watsan-login-professional">
     <div className="watsan-login-glow watsan-login-glow--one" />
     <div className="watsan-login-glow watsan-login-glow--two" />
@@ -303,7 +303,6 @@ function Welcome({ modal, setModal, navigate, showToast, onLogin, onDemo }: { mo
       <div className="watsan-customer-access-copy"><h1>CUSTOMER ACCESS</h1><p>Access all WATSAN services</p></div>
       <div className="watsan-professional-actions">
         <button type="button" className="watsan-access-button" onClick={() => setModal('signin')}>Access my account <ArrowRight size={19} /></button>
-        <button type="button" className="watsan-demo-button" onClick={onDemo}>Enter demo portal <span>(testing only)</span></button>
       </div>
       <div className="watsan-professional-trust">
         <span><ShieldCheck size={17} /> Meter number + OTP verification</span>
