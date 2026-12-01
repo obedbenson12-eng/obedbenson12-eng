@@ -324,7 +324,7 @@ function HomeScreen({ account, payments, bills, ziteData, ziteSyncing, displayNa
   const periodLabel = latestBill ? new Date(`${latestBill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : '';
   const ziteCustomer = ziteData?.customer;
   const holderName = String(ziteCustomer ? toFieldValue(ziteCustomer, ['Full Name', 'Customer Name', 'Name'], 'string') ?? displayName : displayName);
-  const holderPhone = String(ziteCustomer ? toFieldValue(ziteCustomer, ['Phone Number', 'Phone', 'Mobile Number'], 'string') ?? '' : '');
+  const holderPhone = String(ziteCustomer ? (toFieldValue(ziteCustomer, ['Phone Number', 'phoneNumber', 'Phone', 'Mobile Number', 'mobileNumber', 'phone_number'], 'string') ?? '') : '');
   const holderLocation = String(ziteCustomer ? toFieldValue(ziteCustomer, ['Location', 'Service Address', 'Community'], 'string') ?? account?.service_address ?? 'Tsrukpe-Tota' : account?.service_address ?? 'Tsrukpe-Tota');
   const holderMeter = String(ziteCustomer ? toFieldValue(ziteCustomer, ['Meter Number', 'meterNumber'], 'string') ?? account?.account_number ?? '' : account?.account_number ?? '');
   const latestPayment = [...payments].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
