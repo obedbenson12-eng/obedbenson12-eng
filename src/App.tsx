@@ -266,7 +266,7 @@ function App() {
         {screen === 'statements' && <StatementsScreen bills={bills} payments={payments} zitePayments={ziteData?.payments ?? []} customerName={session.customer.fullName} meterNumber={session.meterNumber} showToast={showToast} />}
         {screen === 'account' && <AccountScreen displayName={displayName} email={session.meterNumber} showToast={showToast} signOut={signOut} navigate={navigate} />}
         {screen === 'about' && <AboutScreen />}
-        {screen === 'notifications' && <NotificationsScreen navigate={navigate} />}
+        {screen === 'notifications' && <NotificationsScreen navigate={navigate} bills={bills} payments={payments} accountStatus={account?.status ?? ''} />}
         {screen === 'personal' && <PersonalDetailsScreen session={session} customer={ziteData?.customer ?? null} />}
         {screen === 'security' && <SecurityScreen session={session} customer={ziteData?.customer ?? null} signOut={signOut} />}
       </>}
@@ -510,18 +510,53 @@ function StatementsScreen({ bills, payments, zitePayments, customerName, meterNu
   const formatPeriod = (value: string) => value ? new Date(`${value.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Billing period unavailable';
   return <div className="screen-stack"><div className="page-title-row"><PageIntro eyebrow="YOUR RECORDS" title="Bills & Payments" copy="View every monthly water bill, meter reading, outstanding amount and payment." /><button className="mini-icon mini-icon--gold" onClick={() => showToast('Statement request received')} aria-label="Request statement"><Plus size={20} /></button></div><section><SectionHeading title="Monthly bills" /><div className="bill-history-list">{bills.length ? bills.map((bill) => <article className="bill-history-card" key={bill.id}><div className="bill-history-top"><div><strong>{formatPeriod(bill.billing_period)}</strong><span>Monthly water bill</span></div><span className={`bill-status bill-status--${getBillPaymentState(bill) === 'paid' ? 'paid' : getBillPaymentState(bill) === 'partial' ? 'partial' : 'owing'}`}>{getBillPaymentState(bill) === 'paid' ? 'Fully paid' : getBillPaymentState(bill) === 'partial' ? 'Partially paid' : 'Unpaid'}</span></div><div className="bill-reading-grid"><div><small>Previous reading</small><b>{String(Math.round(bill.previous_reading)).padStart(4, '0')}</b></div><div><small>Current reading</small><b>{String(Math.round(bill.current_reading)).padStart(4, '0')}</b></div><div><small>Units used</small><b>{bill.units_consumed}</b></div></div><div className="bill-history-total bill-history-breakdown"><span>Water: GH₵ {bill.water_charge.toFixed(2)} · Meter fee: GH₵ {bill.meter_fee.toFixed(2)}</span><span>Total: GH₵ {bill.amount.toFixed(2)} · Paid: GH₵ {bill.amount_paid.toFixed(2)}</span><strong>Balance: GH₵ {bill.balance.toFixed(2)}</strong></div>{bill.notes && <p className="bill-history-note">{bill.notes}</p>}</article>) : <div className="activity-empty"><Receipt size={20} /><span>No bills have been issued to this account yet. Your next bill will appear here after the WATSAN meter-reading and billing process.</span></div>}</div></section><section><SectionHeading title="Payment history" /><div className="statement-list">{payments.length ? payments.map((payment) => <div className="statement-card" key={payment.id}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>Payment receipt</strong><span>{new Date(payment.created_at).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' })} · {payment.receipt_number}</span><small><span className="paid-dot" /> {payment.status} · GH₵ {Number(payment.amount).toFixed(2)}</small></div><button type="button" className="download-button" onClick={() => openPaymentReceipt(payment, customerName, meterNumber, bills.reduce((total, bill) => total + Math.max(0, Number(bill.balance || 0)), 0))} aria-label={`View and print receipt ${payment.receipt_number || payment.id}`} title="View / print receipt"><Download size={16} /></button></div>) : <div className="activity-empty"><CediIcon size={20} /><span>No payments yet. Your receipts will appear here.</span></div>}</div></section>{hasZitePayments && <><SectionHeading title="Additional payment records" /><div className="statement-list">{zitePayments.map((payment, i) => <div className="statement-card" key={`zite-${i}`}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>{toFieldValue(payment, ['Description', 'Type', 'Payment Type'], 'string') as string ?? 'Payment'}</strong><span>{toFieldValue(payment, ['Date', 'Payment Date'], 'string') as string ?? '—'}</span><small><span className="paid-dot" /> {toFieldValue(payment, ['Status', 'Payment Status'], 'string') as string ?? 'completed'} · GH₵ {Number(toFieldValue(payment, ['Amount', 'Payment Amount'], 'number') ?? 0).toFixed(2)}</small></div></div>)}</div></>}</div>; }
 
-function NotificationsScreen({ navigate }: { navigate: (screen: Screen) => void }) {
+function NotificationsScreen({ navigate, bills, payments, accountStatus }: { navigate: (screen: Screen) => void; bills: Bill[]; payments: Payment[]; accountStatus: string }) {
+  const notices = [
+    ...bills.map((bill) => ({
+      id: `bill-${bill.id}`,
+      kind: 'bill' as const,
+      title: 'Water bill recorded',
+      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'A monthly bill'} has been added to your account. Total: GH₵ ${bill.amount.toFixed(2)}. Outstanding: GH₵ ${bill.balance.toFixed(2)}.`,
+      date: bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).getTime() : 0,
+      icon: <Receipt size={20} />,
+    })),
+    ...payments.map((payment) => ({
+      id: `payment-${payment.id}`,
+      kind: 'payment' as const,
+      title: payment.status.toLowerCase().includes('fail') ? 'Payment not confirmed' : 'Payment recorded',
+      message: `GH₵ ${Number(payment.amount).toFixed(2)} · ${payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card'} · ${payment.status}.`,
+      date: new Date(payment.created_at).getTime() || 0,
+      icon: <CreditCard size={20} />,
+    })),
+    ...(accountStatus.toLowerCase().includes('disconnect') ? [{
+      id: 'account-disconnected',
+      kind: 'service' as const,
+      title: 'Water service disconnected',
+      message: 'Our records show that your WATSAN account is disconnected. Please settle all outstanding bills and contact the WATSAN office to confirm reconnection.',
+      date: Date.now(),
+      icon: <AlertTriangle size={20} />,
+    }] : []),
+  ].sort((a, b) => b.date - a.date);
+
   return <div className="screen-stack">
-    <PageIntro eyebrow="ACCOUNT UPDATES" title="Notifications" copy="Important updates about your water service, bills and payments will appear here." />
-    <section className="activity-card notifications-empty">
+    <PageIntro eyebrow="ACCOUNT UPDATES" title="Notifications" copy="Updates about new water bills, recorded payments and your water service status." />
+    {notices.length ? <section className="statement-list notifications-list" aria-label="Account notifications">
+      {notices.map((notice) => <article className="statement-card notification-card" key={notice.id}>
+        <div className="statement-icon">{notice.icon}</div>
+        <div className="statement-details">
+          <strong>{notice.title}</strong>
+          <span>{notice.date ? new Date(notice.date).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' }) : 'WATSAN account update'}</span>
+          <small>{notice.message}</small>
+        </div>
+      </article>)}
+    </section> : <section className="activity-card notifications-empty">
       <div className="notifications-empty-icon"><Bell size={25} /></div>
       <h2>No notifications yet</h2>
-      <p>You are all caught up. New billing reminders, payment confirmations and service announcements will appear here when they are issued.</p>
+      <p>When WATSAN records a new bill or payment, or updates your service status, the information will appear here.</p>
       <button className="button button--primary" onClick={() => navigate('home')}>Back to overview <ArrowRight size={16} /></button>
-    </section>
+    </section>}
   </div>;
 }
-
 
 function customerValue(customer: ZiteField | null, keys: string[], fallback = 'Not available') {
   if (!customer) return fallback;
