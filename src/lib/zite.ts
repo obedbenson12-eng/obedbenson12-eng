@@ -79,7 +79,7 @@ export async function logoutCustomerPortal(input: { meterNumber: string; session
   return callZite<{ success: boolean }>('logoutCustomerPortal', input);
 }
 
-export async function initializeCustomerPayment(input: { meterNumber: string; sessionToken: string; amount: number }) {
+export async function initializeCustomerPayment(input: { meterNumber: string; amount: number }) {
   return callZite<{ success: boolean; authorizationUrl?: string; reference?: string; error?: string }>('initializeCustomerPayment', input);
 }
 
@@ -91,6 +91,6 @@ export async function verifyDemoPayment(input: { meterNumber: string; reference:
   return callZite<{ verified: boolean; status: string; amount?: number; receiptNumber?: string }>('verifyDemoPayment', input);
 }
 
-export async function verifyCustomerPayment(input: { meterNumber: string; sessionToken: string; reference: string }) {
+export async function verifyCustomerPayment(input: { meterNumber: string; reference: string }) {
   return callZite<{ verified: boolean; status: string; amount?: number; receiptNumber?: string; billBalance?: number }>('verifyCustomerPayment', input);
 }
