@@ -327,8 +327,10 @@ function Welcome({ modal, setModal, navigate, showToast, onLogin }: { modal: Mod
   </div>;
 }
 
-function getGhanaTimeGreeting() {
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Accra', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+function getLocalTimeGreeting() {
+  // Date#getHours uses the visitor's device time zone, so every customer
+  // sees the greeting for their own local time rather than Ghana time.
+  const hour = new Date().getHours();
   if (hour >= 5 && hour < 12) return 'Good morning';
   if (hour >= 12 && hour < 17) return 'Good afternoon';
   return 'Good evening';
@@ -336,9 +338,9 @@ function getGhanaTimeGreeting() {
 
 function HomeScreen({ account, payments, bills, ziteData, ziteSyncing, displayName, setModal, showBalance, setShowBalance, navigate, onRefresh }: { account: ServiceAccount | null; payments: Payment[]; bills: Bill[]; ziteData: ZiteCustomerData | null; ziteSyncing: boolean; displayName: string; setModal: (modal: Modal) => void; showBalance: boolean; setShowBalance: (show: boolean) => void; navigate: (screen: Screen) => void; onRefresh: () => void }) {
   const firstName = displayName.split(' ')[0];
-  const [timeGreeting, setTimeGreeting] = useState(getGhanaTimeGreeting);
+  const [timeGreeting, setTimeGreeting] = useState(getLocalTimeGreeting);
   useEffect(() => {
-    const updateGreeting = () => setTimeGreeting(getGhanaTimeGreeting());
+    const updateGreeting = () => setTimeGreeting(getLocalTimeGreeting());
     updateGreeting();
     const timer = window.setInterval(updateGreeting, 60_000);
     return () => window.clearInterval(timer);
