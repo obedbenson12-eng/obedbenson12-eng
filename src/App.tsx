@@ -568,7 +568,7 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
   }, [readIds, storageKey]);
 
   const markRead = (id: string) => setReadIds(current => current.includes(id) ? current : [...current, id]);
-  const openNotice = (notice: typeof notices[number]) => {
+  const openNotice = (notice: { id: string; title: string; message: string; date: number }) => {
     markRead(notice.id);
     setSelected({ id: notice.id, title: notice.title, message: notice.message, date: notice.date });
     setPopup(null);
