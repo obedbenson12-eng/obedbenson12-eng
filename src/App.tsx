@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { accessCustomerByMeter, sendCustomerOtp, verifyCustomerOtp, getCustomerPortalData, initializeCustomerPayment, verifyCustomerPayment, initializeDemoPayment, verifyDemoPayment } from '@/lib/zite';
@@ -225,6 +225,12 @@ function App() {
     }
   };
 
+  useEffect(() => {
+    if (!session || session.isDemo) return;
+    const timer = window.setInterval(() => { void loadCustomerData(session); }, 30000);
+    return () => window.clearInterval(timer);
+  }, [session?.meterNumber, session?.token]);
+
   const navigate = (next: Screen) => { setScreen(next); setDrawerOpen(false); };
   const showToast = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 2800); };
   const handleLogin = (nextSession: PortalSession) => {
@@ -267,7 +273,7 @@ function App() {
         {screen === 'statements' && <StatementsScreen bills={bills} payments={payments} zitePayments={ziteData?.payments ?? []} customerName={session.customer.fullName} meterNumber={session.meterNumber} showToast={showToast} />}
         {screen === 'account' && <AccountScreen displayName={displayName} email={session.meterNumber} showToast={showToast} signOut={signOut} navigate={navigate} />}
         {screen === 'about' && <AboutScreen />}
-        {screen === 'notifications' && <NotificationsScreen navigate={navigate} bills={bills} payments={payments} accountStatus={account?.status ?? ''} />}
+        <NotificationsScreen active={screen === 'notifications'} navigate={navigate} bills={bills} payments={payments} accountStatus={account?.status ?? ''} meterNumber={session.meterNumber} ready={!!account || !!session.isDemo} />
         {screen === 'personal' && <PersonalDetailsScreen session={session} customer={ziteData?.customer ?? null} />}
         {screen === 'security' && <SecurityScreen session={session} customer={ziteData?.customer ?? null} signOut={signOut} />}
       </>}
@@ -511,54 +517,97 @@ function StatementsScreen({ bills, payments, zitePayments, customerName, meterNu
   const formatPeriod = (value: string) => value ? new Date(`${value.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Billing period unavailable';
   return <div className="screen-stack"><div className="page-title-row"><PageIntro eyebrow="YOUR RECORDS" title="Bills & Payments" copy="View every monthly water bill, meter reading, outstanding amount and payment." /><button className="mini-icon mini-icon--gold" onClick={() => showToast('Statement request received')} aria-label="Request statement"><Plus size={20} /></button></div><section><SectionHeading title="Monthly bills" /><div className="bill-history-list">{bills.length ? bills.map((bill) => <article className="bill-history-card" key={bill.id}><div className="bill-history-top"><div><strong>{formatPeriod(bill.billing_period)}</strong><span>Monthly water bill</span></div><span className={`bill-status bill-status--${getBillPaymentState(bill) === 'paid' ? 'paid' : getBillPaymentState(bill) === 'partial' ? 'partial' : 'owing'}`}>{getBillPaymentState(bill) === 'paid' ? 'Fully paid' : getBillPaymentState(bill) === 'partial' ? 'Partially paid' : 'Unpaid'}</span></div><div className="bill-reading-grid"><div><small>Previous reading</small><b>{String(Math.round(bill.previous_reading)).padStart(4, '0')}</b></div><div><small>Current reading</small><b>{String(Math.round(bill.current_reading)).padStart(4, '0')}</b></div><div><small>Units used</small><b>{bill.units_consumed}</b></div></div><div className="bill-history-total bill-history-breakdown"><span>Water: GH₵ {bill.water_charge.toFixed(2)} · Meter fee: GH₵ {bill.meter_fee.toFixed(2)}</span><span>Total: GH₵ {bill.amount.toFixed(2)} · Paid: GH₵ {bill.amount_paid.toFixed(2)}</span><strong>Balance: GH₵ {bill.balance.toFixed(2)}</strong></div>{bill.notes && <p className="bill-history-note">{bill.notes}</p>}</article>) : <div className="activity-empty"><Receipt size={20} /><span>No bills have been issued to this account yet. Your next bill will appear here after the WATSAN meter-reading and billing process.</span></div>}</div></section><section><SectionHeading title="Payment history" /><div className="statement-list">{payments.length ? payments.map((payment) => <div className="statement-card" key={payment.id}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>Payment receipt</strong><span>{new Date(payment.created_at).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' })} · {payment.receipt_number}</span><small><span className="paid-dot" /> {payment.status} · GH₵ {Number(payment.amount).toFixed(2)}</small></div><button type="button" className="download-button" onClick={() => openPaymentReceipt(payment, customerName, meterNumber, bills.reduce((total, bill) => total + Math.max(0, Number(bill.balance || 0)), 0))} aria-label={`View and print receipt ${payment.receipt_number || payment.id}`} title="View / print receipt"><Download size={16} /></button></div>) : <div className="activity-empty"><CediIcon size={20} /><span>No payments yet. Your receipts will appear here.</span></div>}</div></section>{hasZitePayments && <><SectionHeading title="Additional payment records" /><div className="statement-list">{zitePayments.map((payment, i) => <div className="statement-card" key={`zite-${i}`}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>{toFieldValue(payment, ['Description', 'Type', 'Payment Type'], 'string') as string ?? 'Payment'}</strong><span>{toFieldValue(payment, ['Date', 'Payment Date'], 'string') as string ?? '—'}</span><small><span className="paid-dot" /> {toFieldValue(payment, ['Status', 'Payment Status'], 'string') as string ?? 'completed'} · GH₵ {Number(toFieldValue(payment, ['Amount', 'Payment Amount'], 'number') ?? 0).toFixed(2)}</small></div></div>)}</div></>}</div>; }
 
-function NotificationsScreen({ navigate, bills, payments, accountStatus }: { navigate: (screen: Screen) => void; bills: Bill[]; payments: Payment[]; accountStatus: string }) {
+function NotificationsScreen({ active, navigate, bills, payments, accountStatus, meterNumber, ready }: { active: boolean; navigate: (screen: Screen) => void; bills: Bill[]; payments: Payment[]; accountStatus: string; meterNumber: string; ready: boolean }) {
+  const storageKey = `watsan_notifications_read_${meterNumber}`;
+  const seenKey = `watsan_notifications_seen_${meterNumber}`;
+  const [readIds, setReadIds] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(storageKey) || '[]') as string[]; } catch { return []; }
+  });
+  const [selected, setSelected] = useState<{ id: string; title: string; message: string; date: number } | null>(null);
+  const [popup, setPopup] = useState<{ id: string; title: string; message: string; date: number } | null>(null);
+  const initialized = useRef(false);
   const notices = [
     ...bills.map((bill) => ({
-      id: `bill-${bill.id}`,
-      kind: 'bill' as const,
-      title: 'Water bill recorded',
-      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'A monthly bill'} has been added to your account. Total: GH₵ ${bill.amount.toFixed(2)}. Outstanding: GH₵ ${bill.balance.toFixed(2)}.`,
-      date: bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).getTime() : 0,
-      icon: <Receipt size={20} />,
+      id: `bill-${bill.id}`, kind: 'bill' as const, title: 'New water bill recorded',
+      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'A monthly bill'} has been added to your account. Your total bill is GH₵ ${bill.amount.toFixed(2)} and the outstanding amount is GH₵ ${bill.balance.toFixed(2)}.`,
+      date: bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).getTime() : 0, icon: <Receipt size={20} />,
     })),
     ...payments.map((payment) => ({
-      id: `payment-${payment.id}`,
-      kind: 'payment' as const,
+      id: `payment-${payment.id}`, kind: 'payment' as const,
       title: payment.status.toLowerCase().includes('fail') ? 'Payment not confirmed' : 'Payment recorded',
-      message: `GH₵ ${Number(payment.amount).toFixed(2)} · ${payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card'} · ${payment.status}.`,
-      date: new Date(payment.created_at).getTime() || 0,
-      icon: <CreditCard size={20} />,
+      message: `A payment of GH₵ ${Number(payment.amount).toFixed(2)} was recorded using ${payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card'}. Payment status: ${payment.status}.`,
+      date: new Date(payment.created_at).getTime() || 0, icon: <CreditCard size={20} />,
     })),
     ...(accountStatus.toLowerCase().includes('disconnect') ? [{
-      id: 'account-disconnected',
-      kind: 'service' as const,
-      title: 'Water service disconnected',
-      message: 'Our records show that your WATSAN account is disconnected. Please settle all outstanding bills and contact the WATSAN office to confirm reconnection.',
-      date: Date.now(),
-      icon: <AlertTriangle size={20} />,
+      id: 'account-disconnected', kind: 'service' as const, title: 'Water service disconnected',
+      message: 'Our records show that your WATSAN account is disconnected. Please settle all outstanding bills and contact the WATSAN office on +233 59 118 9163 to confirm reconnection.',
+      date: Date.now(), icon: <AlertTriangle size={20} />,
     }] : []),
   ].sort((a, b) => b.date - a.date);
 
-  return <div className="screen-stack">
-    <PageIntro eyebrow="ACCOUNT UPDATES" title="Notifications" copy="Updates about new water bills, recorded payments and your water service status." />
-    {notices.length ? <section className="statement-list notifications-list" aria-label="Account notifications">
-      {notices.map((notice) => <article className="statement-card notification-card" key={notice.id}>
-        <div className="statement-icon">{notice.icon}</div>
-        <div className="statement-details">
-          <strong>{notice.title}</strong>
-          <span>{notice.date ? new Date(notice.date).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' }) : 'WATSAN account update'}</span>
-          <small>{notice.message}</small>
-        </div>
-      </article>)}
-    </section> : <section className="activity-card notifications-empty">
-      <div className="notifications-empty-icon"><Bell size={25} /></div>
-      <h2>No notifications yet</h2>
-      <p>When WATSAN records a new bill or payment, or updates your service status, the information will appear here.</p>
-      <button className="button button--primary" onClick={() => navigate('home')}>Back to overview <ArrowRight size={16} /></button>
-    </section>}
-  </div>;
-}
+  useEffect(() => {
+    if (!ready || initialized.current) return;
+    initialized.current = true;
+    try { localStorage.setItem(seenKey, JSON.stringify(notices.map(n => n.id))); } catch { /* Notifications still work for this session. */ }
+  }, [ready, meterNumber]);
 
+  useEffect(() => {
+    if (!ready || !initialized.current) return;
+    let seen: string[] = [];
+    try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]') as string[]; } catch { seen = []; }
+    const unseen = notices.filter(n => !seen.includes(n.id));
+    if (unseen.length) {
+      const newest = unseen[0];
+      setPopup(newest);
+      try { localStorage.setItem(seenKey, JSON.stringify([...seen, ...unseen.map(n => n.id)])); } catch { /* Popup remains available in memory. */ }
+    }
+  }, [bills, payments, accountStatus, ready, meterNumber]);
+
+  useEffect(() => {
+    try { localStorage.setItem(storageKey, JSON.stringify(readIds)); } catch { /* Read state remains available for this session. */ }
+  }, [readIds, storageKey]);
+
+  const markRead = (id: string) => setReadIds(current => current.includes(id) ? current : [...current, id]);
+  const openNotice = (notice: typeof notices[number]) => {
+    markRead(notice.id);
+    setSelected({ id: notice.id, title: notice.title, message: notice.message, date: notice.date });
+    setPopup(null);
+  };
+  const unreadCount = notices.filter(n => !readIds.includes(n.id)).length;
+
+  return <>
+    {popup && !active && <div className="notification-live-popup" role="status">
+      <div className="notification-live-icon"><Bell size={19} /></div>
+      <button className="notification-live-copy" onClick={() => openNotice(popup)}>
+        <strong>New WATSAN notification</strong><span>{popup.title}</span><small>Tap to read the full message</small>
+      </button>
+      <button className="notification-live-close" onClick={() => setPopup(null)} aria-label="Dismiss notification"><X size={17} /></button>
+    </div>}
+    {active && <div className="screen-stack">
+      <PageIntro eyebrow="ACCOUNT UPDATES" title="Notifications" copy="Tap any update to read the full message. Opened messages are marked as read." />
+      {notices.length ? <>
+        <div className="notifications-toolbar"><span>{unreadCount} unread message{unreadCount === 1 ? '' : 's'}</span>{unreadCount > 0 && <button onClick={() => setReadIds(notices.map(n => n.id))}>Mark all as read</button>}</div>
+        <section className="statement-list notifications-list" aria-label="Account notifications">
+          {notices.map(notice => <button type="button" className={`statement-card notification-card notification-card-button ${readIds.includes(notice.id) ? 'is-read' : 'is-unread'}`} key={notice.id} onClick={() => openNotice(notice)}>
+            <div className="statement-icon">{notice.icon}</div>
+            <div className="statement-details"><strong>{notice.title}</strong><span>{notice.date ? new Date(notice.date).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' }) : 'WATSAN account update'}</span><small>{notice.message}</small></div>
+            {!readIds.includes(notice.id) && <span className="notification-unread-dot" aria-label="Unread" />}
+          </button>)}
+        </section>
+      </> : <section className="activity-card notifications-empty"><div className="notifications-empty-icon"><Bell size={25} /></div><h2>No notifications yet</h2><p>When WATSAN records a new bill or payment, or updates your service status, the information will appear here.</p><button className="button button--primary" onClick={() => navigate('home')}>Back to overview <ArrowRight size={16} /></button></section>}
+    </div>}
+    {selected && <div className="notification-detail-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
+      <section className="notification-detail-modal" role="dialog" aria-modal="true" aria-labelledby="notification-detail-title">
+        <button className="notification-detail-close" onClick={() => setSelected(null)} aria-label="Close message"><X size={19} /></button>
+        <div className="notification-detail-icon"><Bell size={22} /></div><p className="eyebrow">ACCOUNT MESSAGE</p><h2 id="notification-detail-title">{selected.title}</h2>
+        <span className="notification-detail-date">{selected.date ? new Date(selected.date).toLocaleString('en-GH', { dateStyle: 'long', timeStyle: 'short' }) : 'WATSAN account update'}</span>
+        <p className="notification-detail-message">{selected.message}</p>
+        <div className="notification-read-confirm"><Check size={16} /> Read · This message is marked as read</div>
+        <button className="button button--primary" onClick={() => setSelected(null)}>Done</button>
+      </section>
+    </div>}
+  </>;
+}
 function customerValue(customer: ZiteField | null, keys: string[], fallback = 'Not available') {
   if (!customer) return fallback;
   for (const key of keys) {
