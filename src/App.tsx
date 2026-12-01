@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { accessCustomerByMeter, sendCustomerOtp, verifyCustomerOtp, getCustomerPortalData, initializeCustomerPayment, verifyCustomerPayment, initializeDemoPayment, verifyDemoPayment } from '@/lib/zite';
 import {
+  AlertTriangle,
   ArrowRight,
   Bell,
   Camera,
