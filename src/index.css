@@ -5617,3 +5617,35 @@ img, svg, video, canvas { max-width: 100%; }
 .portal-shell .drawer {
   touch-action: pan-x pan-y;
 }
+
+
+/* Customer payment selector: current and older unpaid bills in one checkout. */
+.payment-bill-list{margin:18px 0 14px;padding:14px;border:1px solid #dbe6f3;border-radius:14px;background:#f8fbff}
+.payment-bill-list-heading,.payment-total-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.payment-bill-list-heading{margin-bottom:8px;color:#153c75;font-size:13px}
+.payment-bill-list-heading span{color:#64748b;font-size:11px}
+.payment-bill-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e5edf6}
+.payment-bill-row>span{min-width:0;display:flex;flex-direction:column;gap:4px}
+.payment-bill-row strong{color:#1e293b;font-size:13px}
+.payment-bill-row small{color:#64748b;font-size:10px;line-height:1.45}
+.payment-bill-row b{flex:0 0 auto;color:#123d79;font-size:13px}
+.payment-total-row{margin-top:5px;padding-top:12px;border-top:1px solid #cbd9e9;color:#1e293b;font-size:12px}
+.payment-total-row strong{color:#123d79;font-size:16px}
+.payment-amount-label{display:flex;flex-direction:column;gap:7px;margin:14px 0 8px;color:#26364a;font-size:12px;font-weight:700}
+.payment-amount-input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd8e8;border-radius:11px;background:#fff;color:#172b48;font:700 17px/1.2 inherit;outline:none}
+.payment-amount-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.payment-full-button{width:100%;min-height:38px;margin:0 0 12px;border:1px solid #c7d9f1;border-radius:10px;background:#edf5ff;color:#174b91;font-size:11px;font-weight:700}
+.payment-disconnected-note,.payment-empty-state{display:flex;flex-direction:column;gap:5px;margin:12px 0;padding:12px;border-radius:11px;background:#fff7ed;color:#9a3412;font-size:11px;line-height:1.5}
+.payment-disconnected-note strong{font-size:12px}
+.payment-empty-state{align-items:center;text-align:center;padding:22px 16px;background:#f0fdf4;color:#166534}
+.payment-empty-state svg{margin-bottom:4px}
+.payment-empty-state strong{font-size:14px}
+.payment-empty-state span{max-width:290px;color:#456b55}
+.theme-dark .payment-bill-list{background:#10233d;border-color:#28415f}
+.theme-dark .payment-bill-list-heading,.theme-dark .payment-bill-row strong,.theme-dark .payment-total-row{color:#e5efff}
+.theme-dark .payment-bill-row small,.theme-dark .payment-bill-list-heading span{color:#a9bad1}
+.theme-dark .payment-bill-row b,.theme-dark .payment-total-row strong{color:#9cc7ff}
+.theme-dark .payment-amount-input{background:#0b1b31;border-color:#36506e;color:#f4f8ff}
+.theme-dark .payment-amount-label{color:#e5efff}
+.theme-dark .payment-full-button{background:#17365d;border-color:#315987;color:#dbeafe}
+@media(max-width:420px){.payment-bill-list{padding:11px}.payment-bill-row{align-items:flex-start}.payment-bill-row b{font-size:12px}}
