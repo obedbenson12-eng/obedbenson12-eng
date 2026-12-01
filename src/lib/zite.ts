@@ -25,6 +25,10 @@ export type PortalSession = {
   customer: { fullName: string; meterNumber: string };
 };
 
+export async function accessCustomerByMeter(input: { meterNumber: string }) {
+  return callZite<{ activated: boolean; message: string }>('accessCustomerByMeter', input);
+}
+
 export type PortalCustomer = {
   fullName: string;
   meterNumber: string;
@@ -67,7 +71,7 @@ export async function verifyCustomerOtp(input: { meterNumber: string; code: stri
   return callZite<{ valid: boolean; message: string; sessionToken?: string; expiresAt?: string; customer?: PortalSession['customer'] }>('verifyCustomerOtp', input);
 }
 
-export async function getCustomerPortalData(input: { meterNumber: string; sessionToken: string }) {
+export async function getCustomerPortalData(input: { meterNumber: string }) {
   return callZite<PortalData>('getCustomerPortalData', input);
 }
 
