@@ -228,7 +228,6 @@ function App() {
   const showToast = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 2800); };
   const handleLogin = (nextSession: PortalSession) => {
     localStorage.setItem('watsan_customer_session', JSON.stringify(nextSession));
-    localStorage.removeItem('watsan_customer_session');
     sessionStorage.removeItem('watsan_customer_session');
     setSession(nextSession);
     setModal(null);
@@ -238,6 +237,7 @@ function App() {
     if (session && !session.isDemo) {
       try { await logoutCustomerPortal({ meterNumber: session.meterNumber, sessionToken: session.token }); } catch (error) { console.warn('Session revocation failed', error); }
     }
+    localStorage.removeItem('watsan_customer_session');
     sessionStorage.removeItem('watsan_customer_session');
     setSession(null); setAccount(null); setPayments([]); setBills([]); setZiteData(null); setScreen('home');
     showToast('You have been signed out');
