@@ -694,9 +694,9 @@ function ModalContent({ modal, bills = [], accountStatus = '', close, setModal, 
     setError('');
     try {
       if (!otpSent && !activationRequired) {
-        const access = await accessCustomerByMeter({ meterNumber: form.meterNumber.trim() });
+        const access = await accessCustomerByMeter({ meterNumber: form.meterNumber.trim().toUpperCase() });
         if (access.activated && access.sessionToken && access.expiresAt && access.customer) {
-          onLogin({ meterNumber: form.meterNumber.trim(), token: access.sessionToken, expiresAt: access.expiresAt, customer: access.customer });
+          onLogin({ meterNumber: form.meterNumber.trim().toUpperCase(), token: access.sessionToken, expiresAt: access.expiresAt, customer: access.customer });
           return;
         }
         if (access.message !== 'This meter has not been activated yet.') {
@@ -705,17 +705,17 @@ function ModalContent({ modal, bills = [], accountStatus = '', close, setModal, 
         setActivationRequired(true);
         setError('');
       } else if (!otpSent && activationRequired) {
-        const result = await sendCustomerOtp({ meterNumber: form.meterNumber.trim(), phoneNumber: form.phoneNumber.trim() });
+        const result = await sendCustomerOtp({ meterNumber: form.meterNumber.trim().toUpperCase(), phoneNumber: form.phoneNumber.trim() });
         if (!result.success) throw new Error(result.message || 'We could not send an activation code.');
         setMaskedPhone(result.maskedPhone ?? 'your chosen phone number');
         setOtpSent(true);
       } else {
-        const result = await verifyCustomerOtp({ meterNumber: form.meterNumber.trim(), code: form.code.trim() });
+        const result = await verifyCustomerOtp({ meterNumber: form.meterNumber.trim().toUpperCase(), code: form.code.trim() });
         if (!result.valid || !result.sessionToken || !result.expiresAt || !result.customer) {
           throw new Error(result.message || 'Invalid or expired code. Please try again.');
         }
         onLogin({
-          meterNumber: form.meterNumber.trim(),
+          meterNumber: form.meterNumber.trim().toUpperCase(),
           token: result.sessionToken,
           expiresAt: result.expiresAt,
           customer: result.customer,
