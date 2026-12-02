@@ -291,7 +291,7 @@ function App() {
         {screen === 'statements' && <StatementsScreen bills={bills} payments={payments} zitePayments={ziteData?.payments ?? []} customerName={session.customer.fullName} meterNumber={session.meterNumber} showToast={showToast} />}
         {screen === 'account' && <AccountScreen displayName={displayName} email={session.meterNumber} showToast={showToast} signOut={signOut} navigate={navigate} />}
         {screen === 'about' && <AboutScreen />}
-        <NotificationsScreen active={screen === 'notifications'} navigate={navigate} bills={bills} payments={payments} accountStatus={account?.status ?? ''} meterNumber={session.meterNumber} ready={!!account || !!session.isDemo} onUnreadCountChange={setUnreadNotificationCount} />
+        <NotificationsScreen key={session.meterNumber} active={screen === 'notifications'} navigate={navigate} bills={bills} payments={payments} accountStatus={account?.status ?? ''} customerRecord={ziteData?.customer ?? null} meterNumber={session.meterNumber} ready={!!account || !!session.isDemo} onUnreadCountChange={setUnreadNotificationCount} />
         {screen === 'personal' && <PersonalDetailsScreen session={session} customer={ziteData?.customer ?? null} />}
         {screen === 'security' && <SecurityScreen session={session} customer={ziteData?.customer ?? null} signOut={signOut} />}
       </>}
@@ -546,7 +546,7 @@ function StatementsScreen({ bills, payments, zitePayments, customerName, meterNu
   const formatPeriod = (value: string) => value ? new Date(`${value.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Billing period unavailable';
   return <div className="screen-stack"><div className="page-title-row"><PageIntro eyebrow="YOUR RECORDS" title="Bills & Payments" copy="View every monthly water bill, meter reading, outstanding amount and payment." /><button className="mini-icon mini-icon--gold" onClick={() => showToast('Statement request received')} aria-label="Request statement"><Plus size={20} /></button></div><section><SectionHeading title="Monthly bills" /><div className="bill-history-list">{bills.length ? bills.map((bill) => <article className="bill-history-card" key={bill.id}><div className="bill-history-top"><div><strong>{formatPeriod(bill.billing_period)}</strong><span>Monthly water bill</span></div><span className={`bill-status bill-status--${getBillPaymentState(bill) === 'paid' ? 'paid' : getBillPaymentState(bill) === 'partial' ? 'partial' : 'owing'}`}>{getBillPaymentState(bill) === 'paid' ? 'Fully paid' : getBillPaymentState(bill) === 'partial' ? 'Partially paid' : 'Unpaid'}</span></div><div className="bill-reading-grid"><div><small>Previous reading</small><b>{String(Math.round(bill.previous_reading)).padStart(4, '0')}</b></div><div><small>Current reading</small><b>{String(Math.round(bill.current_reading)).padStart(4, '0')}</b></div><div><small>Units used</small><b>{bill.units_consumed}</b></div></div><div className="bill-history-total bill-history-breakdown"><span>Water: GH₵ {bill.water_charge.toFixed(2)} · Meter fee: GH₵ {bill.meter_fee.toFixed(2)}</span><span>Total: GH₵ {bill.amount.toFixed(2)} · Paid: GH₵ {bill.amount_paid.toFixed(2)}</span><strong>Balance: GH₵ {bill.balance.toFixed(2)}</strong></div>{bill.notes && <p className="bill-history-note">{bill.notes}</p>}</article>) : <div className="activity-empty"><Receipt size={20} /><span>No bills have been issued to this account yet. Your next bill will appear here after the WATSAN meter-reading and billing process.</span></div>}</div></section><section><SectionHeading title="Payment history" /><div className="statement-list">{payments.length ? payments.map((payment) => <div className="statement-card" key={payment.id}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>Payment receipt</strong><span>{new Date(payment.created_at).toLocaleDateString('en-GH', { day: 'numeric', month: 'long', year: 'numeric' })} · {payment.receipt_number}</span><small><span className="paid-dot" /> {payment.status} · GH₵ {Number(payment.amount).toFixed(2)}</small></div><button type="button" className="download-button" onClick={() => openPaymentReceipt(payment, customerName, meterNumber, bills.reduce((total, bill) => total + Math.max(0, Number(bill.balance || 0)), 0))} aria-label={`View and print receipt ${payment.receipt_number || payment.id}`} title="View / print receipt"><Download size={16} /></button></div>) : <div className="activity-empty"><CediIcon size={20} /><span>No payments yet. Your receipts will appear here.</span></div>}</div></section>{hasZitePayments && <><SectionHeading title="Additional payment records" /><div className="statement-list">{zitePayments.map((payment, i) => <div className="statement-card" key={`zite-${i}`}><div className="statement-icon"><FileText size={20} /></div><div className="statement-details"><strong>{toFieldValue(payment, ['Description', 'Type', 'Payment Type'], 'string') as string ?? 'Payment'}</strong><span>{toFieldValue(payment, ['Date', 'Payment Date'], 'string') as string ?? '—'}</span><small><span className="paid-dot" /> {toFieldValue(payment, ['Status', 'Payment Status'], 'string') as string ?? 'completed'} · GH₵ {Number(toFieldValue(payment, ['Amount', 'Payment Amount'], 'number') ?? 0).toFixed(2)}</small></div></div>)}</div></>}</div>; }
 
-function NotificationsScreen({ active, navigate, bills, payments, accountStatus, meterNumber, ready, onUnreadCountChange }: { active: boolean; navigate: (screen: Screen) => void; bills: Bill[]; payments: Payment[]; accountStatus: string; meterNumber: string; ready: boolean; onUnreadCountChange: (count: number) => void }) {
+function NotificationsScreen({ active, navigate, bills, payments, accountStatus, customerRecord, meterNumber, ready, onUnreadCountChange }: { active: boolean; navigate: (screen: Screen) => void; bills: Bill[]; payments: Payment[]; accountStatus: string; customerRecord: ZiteField | null; meterNumber: string; ready: boolean; onUnreadCountChange: (count: number) => void }) {
   const storageKey = `watsan_notifications_read_${meterNumber}`;
   const seenKey = `watsan_notifications_seen_${meterNumber}`;
   const [readIds, setReadIds] = useState<string[]>(() => {
@@ -555,7 +555,22 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
   const [selected, setSelected] = useState<{ id: string; title: string; message: string; date: number } | null>(null);
   const [popup, setPopup] = useState<{ id: string; title: string; message: string; date: number } | null>(null);
   const initialized = useRef(false);
+  const customerCreatedAt = customerRecord?.createdAt ?? customerRecord?.created_at;
+  const customerActivatedAt = customerRecord?.activatedAt ?? customerRecord?.activated_at;
+  const accountNotices = [
+    ...(customerCreatedAt ? [{
+      id: `account-created-${meterNumber}`, kind: 'account' as const, title: 'WATSAN account created',
+      message: 'Your customer account has been registered with Tsrukpe-Tota WATSAN. You can now use this portal to check your water bills, payments and service information.',
+      date: new Date(String(customerCreatedAt)).getTime() || 0, icon: <Bell size={20} />,
+    }] : []),
+    ...(customerActivatedAt ? [{
+      id: `account-activated-${meterNumber}`, kind: 'account' as const, title: 'Customer portal activated',
+      message: 'Your WATSAN customer portal access has been successfully activated. Your account is now ready for secure access using your meter number.',
+      date: new Date(String(customerActivatedAt)).getTime() || 0, icon: <Check size={20} />,
+    }] : []),
+  ];
   const notices = [
+    ...accountNotices,
     ...bills.map((bill) => ({
       id: `bill-${bill.id}`, kind: 'bill' as const, title: 'New water bill recorded',
       message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'A monthly bill'} has been added to your account. Your total bill is GH₵ ${bill.amount.toFixed(2)} and the outstanding amount is GH₵ ${bill.balance.toFixed(2)}.`,
@@ -624,7 +639,7 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
             {!readIds.includes(notice.id) && <span className="notification-unread-dot" aria-label="Unread" />}
           </button>)}
         </section>
-      </> : <section className="activity-card notifications-empty"><div className="notifications-empty-icon"><Bell size={25} /></div><h2>No notifications yet</h2><p>When WATSAN records a new bill or payment, or updates your service status, the information will appear here.</p><button className="button button--primary" onClick={() => navigate('home')}>Back to overview <ArrowRight size={16} /></button></section>}
+      </> : <section className="activity-card notifications-empty"><div className="notifications-empty-icon"><Bell size={25} /></div><h2>No notifications yet</h2><p>Account registration and activation updates, new bills, payments and service notices from WATSAN will appear here.</p><button className="button button--primary" onClick={() => navigate('home')}>Back to overview <ArrowRight size={16} /></button></section>}
     </div>}
     {selected && <div className="notification-detail-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
       <section className="notification-detail-modal" role="dialog" aria-modal="true" aria-labelledby="notification-detail-title">
