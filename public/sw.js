@@ -1,5 +1,5 @@
-const CACHE_NAME = 'watsan-portal-v5';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './pwa-icon.svg', './pwa-icon-maskable.svg'];
+const CACHE_NAME = 'watsan-portal-v6';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './pwa-icon.svg', './pwa-icon-maskable.svg', './watsan-customer-bg.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
