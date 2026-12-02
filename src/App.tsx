@@ -146,6 +146,19 @@ function App() {
     setAppError('');
     try {
       const data = await getCustomerPortalData({ meterNumber: activeSession.meterNumber });
+      const fetchedCustomerName = String(
+        (data.customer as Record<string, unknown> | undefined)?.fullName ??
+        (data.customer as Record<string, unknown> | undefined)?.['Full Name'] ??
+        (data.customer as Record<string, unknown> | undefined)?.['Customer Name'] ?? ''
+      ).trim();
+      if (fetchedCustomerName && fetchedCustomerName.toLowerCase() !== 'watsan' && fetchedCustomerName.toLowerCase() !== 'watsan customer') {
+        setSession(current => {
+          if (!current || current.meterNumber !== activeSession.meterNumber || current.customer.fullName === fetchedCustomerName) return current;
+          const updated = { ...current, customer: { ...current.customer, fullName: fetchedCustomerName } };
+          try { localStorage.setItem('watsan_customer_session', JSON.stringify(updated)); } catch { /* Keep the refreshed name in app state. */ }
+          return updated;
+        });
+      }
       const readings = data.water_readings ?? [];
       const field = (record: ZiteField, keys: string[], fallback: unknown = null) =>
         toFieldValue(record, keys, 'string') ?? toFieldValue(record, keys, 'number') ?? fallback;
@@ -261,7 +274,11 @@ function App() {
     { label: 'About WATSAN', icon: Info, screen: 'about' },
     { label: 'Notifications', icon: Bell, screen: 'notifications' },
   ];
-  const displayName = session.customer.fullName || 'WATSAN Customer';
+  const ziteProfileName = String(
+    (ziteData?.customer as Record<string, unknown> | null)?.fullName ??
+    toFieldValue(ziteData?.customer ?? {}, ['Full Name', 'Customer Name', 'Name'], 'string') ?? ''
+  ).trim();
+  const displayName = ziteProfileName || session.customer.fullName || 'WATSAN Customer';
 
   return <div className={`app-shell portal-shell${darkMode ? " theme-dark" : ""}${screen === "home" ? " portal-shell--home" : ""}${["statements", "help", "notifications"].includes(screen) ? " portal-shell--water-pages" : ""}`}>
     <header className="topbar"><button className="icon-button icon-button--top" onClick={() => setDrawerOpen(true)} aria-label="Open menu"><Menu size={22} /></button><WatsanMark compact /><div className="topbar-actions"><button className="theme-toggle" type="button" onClick={() => setDarkMode(value => !value)} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Switch to light mode" : "Switch to dark mode"}><span className="theme-toggle-icon">{darkMode ? <Sun size={17} /> : <Moon size={17} />}</span><span className="theme-toggle-label">{darkMode ? "Light" : "Dark"}</span></button><button className="icon-button icon-button--top" onClick={() => navigate('notifications')} aria-label="Open notifications"><Bell size={19} /><span className="notification-dot" /></button></div></header>
