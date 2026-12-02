@@ -5735,3 +5735,43 @@ body:has(.portal-shell) {
   background: transparent !important;
   background-image: none !important;
 }
+
+
+/* Full-screen background layer: viewport-sized, independent of the
+   narrow centered customer content column. */
+.portal-shell {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+.portal-shell::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: -1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background-color: #dcecf7 !important;
+  background-image:
+    linear-gradient(180deg, rgba(245,250,255,.12), rgba(225,240,250,.18)),
+    url("/obedbenson12-eng/watsan-customer-bg.svg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+.portal-shell.portal-shell--home::before,
+.portal-shell.portal-shell--water-pages::before {
+  display: block !important;
+  background-image:
+    linear-gradient(180deg, rgba(245,250,255,.12), rgba(225,240,250,.18)),
+    url("/obedbenson12-eng/watsan-customer-bg.svg") !important;
+}
+.portal-shell .portal-content,
+.portal-shell .overview-screen {
+  background: transparent !important;
+  background-image: none !important;
+}
