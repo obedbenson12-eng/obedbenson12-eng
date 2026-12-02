@@ -570,6 +570,7 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
       date: new Date(String(customerActivatedAt)).getTime() || 0, icon: <Check size={20} />,
     }] : []),
   ];
+  // Customer notification titles should stay concise and must not use the word explained.
   const notices = [
     ...accountNotices,
     ...bills.map((bill) => ({
