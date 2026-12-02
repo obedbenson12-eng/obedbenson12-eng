@@ -5711,3 +5711,27 @@ body:has(.portal-shell) {
   background: transparent !important;
   background-image: none !important;
 }
+
+
+/* Reliable background repair: paint the authenticated app shell itself.
+   This avoids body :has() support and old screen-specific pseudo layers. */
+.portal-shell {
+  min-height: 100vh !important;
+  background-color: #dcecf7 !important;
+  background-image:
+    linear-gradient(180deg, rgba(245,250,255,.18), rgba(225,240,250,.24)),
+    url("/obedbenson12-eng/watsan-customer-bg.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+.portal-shell.portal-shell--home::before,
+.portal-shell.portal-shell--water-pages::before {
+  display: none !important;
+}
+.portal-shell .portal-content,
+.portal-shell .overview-screen {
+  background: transparent !important;
+  background-image: none !important;
+}
