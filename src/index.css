@@ -5684,3 +5684,30 @@ img, svg, video, canvas { max-width: 100%; }
 .portal-shell.theme-dark .notification-live-copy small,.portal-shell.theme-dark .notification-detail-date,.portal-shell.theme-dark .notification-detail-message{color:#b3c7d9}
 .portal-shell.theme-dark .notification-live-close,.portal-shell.theme-dark .notification-detail-close{background:#203d58;color:#e8f2fa}
 @media(max-width:480px){.notification-live-popup{top:82px;padding:11px}.notification-detail-modal{padding:24px 18px 18px}}
+
+/* Global signed-in customer portal background.
+   Apply to real accounts and demo accounts alike, on every customer screen.
+   The SVG is resolution-independent and covers the full browser viewport. */
+html, body, #root { min-height: 100%; }
+body:has(.portal-shell) {
+  background-color: #dcecf7 !important;
+  background-image:
+    linear-gradient(180deg, rgba(245,250,255,.20), rgba(225,240,250,.30)),
+    url("/obedbenson12-eng/watsan-customer-bg.svg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.portal-shell,
+.portal-shell.portal-shell--home,
+.portal-shell.portal-shell--water-pages {
+  background: transparent !important;
+  background-image: none !important;
+  min-height: 100vh;
+}
+.portal-shell .portal-content,
+.portal-shell .overview-screen {
+  background: transparent !important;
+  background-image: none !important;
+}
