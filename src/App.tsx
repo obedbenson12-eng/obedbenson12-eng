@@ -503,9 +503,13 @@ function openPaymentReceipt(payment: Payment, customerName: string, meterNumber:
   }
   const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char] as string));
   const date = payment.created_at ? new Date(payment.created_at).toLocaleString('en-GH', { dateStyle: 'long', timeStyle: 'short' }) : 'Not available';
-  const amount = Number(payment.amount || 0).toFixed(2);
-  const outstandingBalance = Math.max(0, Number(accountBalance || 0));
-  const balanceLabel = outstandingBalance > 0 ? `GH₵ ${outstandingBalance.toFixed(2)} outstanding` : 'No outstanding balance';
+  const formatReceiptAmount = (value: unknown) => {
+    const numeric = Number(value);
+    return (Number.isFinite(numeric) ? numeric : 0).toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  const amount = formatReceiptAmount(payment.amount);
+  const outstandingBalance = Math.max(0, Number.isFinite(Number(accountBalance)) ? Number(accountBalance) : 0);
+  const balanceLabel = outstandingBalance > 0 ? `GH₵ ${formatReceiptAmount(outstandingBalance)} outstanding` : 'No outstanding balance';
   const receiptNo = payment.receipt_number || payment.id || 'Not available';
   const method = payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card';
   popup.document.open();
@@ -802,6 +806,11 @@ function ModalContent({ modal, bills = [], accountStatus = '', close, setModal, 
     setBusy(true);
     setError('');
     const meterNumber = form.meterNumber.trim().toUpperCase();
+    if (!meterNumber) {
+      setError('Enter your WATSAN meter number.');
+      setBusy(false);
+      return;
+    }
     try {
       if (!meterChecked) {
         const access = await accessCustomerByMeter({ meterNumber });
@@ -815,7 +824,9 @@ function ModalContent({ modal, bills = [], accountStatus = '', close, setModal, 
         return;
       }
       if (!otpSent) {
-        const result = await sendCustomerOtp({ meterNumber, phoneNumber: form.phoneNumber.trim() });
+        const phoneNumber = form.phoneNumber.trim();
+        if (!phoneNumber) throw new Error('Enter the phone number where you can receive the activation code.');
+        const result = await sendCustomerOtp({ meterNumber, phoneNumber });
         if (!result.success) throw new Error(result.message || 'We could not send a verification code.');
         setMaskedPhone(result.maskedPhone ?? 'the phone number you entered');
         setOtpSent(true);
