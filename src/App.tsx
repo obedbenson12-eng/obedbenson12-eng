@@ -44,7 +44,7 @@ import {
 type Screen = 'home' | 'help' | 'statements' | 'account' | 'about' | 'notifications' | 'personal' | 'security';
 type Modal = 'signin' | 'pay' | 'success' | null;
 type ServiceAccount = { id: string; account_number: string; service_address: string; balance: number; due_date: string; status: string; meter_number?: string; customer_name?: string };
-type Payment = { id: string; amount: number; method: string; status: string; receipt_number: string; created_at: string };
+type Payment = { id: string; amount: number; method: string; status: string; receipt_number: string; created_at: string; purpose?: string };
 type Bill = { id: string; billing_period: string; amount: number; water_charge: number; meter_fee: number; due_date: string; amount_paid: number; balance: number; previous_reading: number; current_reading: number; units_consumed: number; rate_per_unit: number; status: string; notes: string };
 type ZiteField = Record<string, unknown>;
 type ZiteCustomerData = {
@@ -223,6 +223,7 @@ function App() {
         status: String(field(item, ['Status', 'status', 'Payment Status'], 'Confirmed')),
         receipt_number: String(field(item, ['Receipt Number', 'receiptNumber'], '')),
         created_at: String(field(item, ['Payment Timestamp', 'paymentTimestamp', 'Payment Date', 'paymentDate'], '')),
+        purpose: String(field(item, ['Payment For', 'Payment Type', 'Purpose', 'Description', 'Transaction Type', 'Fee Type', 'Payment Description', 'Bill Type', 'Category'], '')),
       })));
       setZiteData({
         customer: data.customer as unknown as ZiteField,
@@ -572,16 +573,38 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
   const notices = [
     ...accountNotices,
     ...bills.map((bill) => ({
-      id: `bill-${bill.id}`, kind: 'bill' as const, title: 'New water bill recorded',
-      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'A monthly bill'} has been added to your account. Your total bill is GH₵ ${bill.amount.toFixed(2)} and the outstanding amount is GH₵ ${bill.balance.toFixed(2)}.`,
+      id: `bill-${bill.id}`, kind: 'bill' as const, title: 'Water bill explained',
+      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Your monthly water bill'}: you used ${bill.units_consumed} unit(s) of water. Water charge: GH₵ ${bill.water_charge.toFixed(2)}. Meter/service fee: GH₵ ${bill.meter_fee.toFixed(2)}. Total bill: GH₵ ${bill.amount.toFixed(2)}. Amount paid: GH₵ ${bill.amount_paid.toFixed(2)}. Outstanding balance: GH₵ ${bill.balance.toFixed(2)}. ${bill.balance <= 0.009 ? 'This bill is fully paid.' : 'This is the amount you still need to pay.'}`,
       date: bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).getTime() : 0, icon: <Receipt size={20} />,
     })),
-    ...payments.map((payment) => ({
-      id: `payment-${payment.id}`, kind: 'payment' as const,
-      title: payment.status.toLowerCase().includes('fail') ? 'Payment not confirmed' : 'Payment recorded',
-      message: `A payment of GH₵ ${Number(payment.amount).toFixed(2)} was recorded using ${payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card'}. Payment status: ${payment.status}.`,
-      date: new Date(payment.created_at).getTime() || 0, icon: <CreditCard size={20} />,
-    })),
+    ...payments.map((payment) => {
+      const purpose = (payment.purpose || '').toLowerCase();
+      const isRegistration = /registr|new customer|registration fee/.test(purpose);
+      const isConnection = /connection|connect fee/.test(purpose);
+      const isMeterFee = /meter fee|meter charge|service fee/.test(purpose);
+      const isWaterBill = /water bill|monthly bill|bill payment|billing|arrears/.test(purpose);
+      const paymentFailed = /fail|declin|revers|not successful|pending/.test(payment.status.toLowerCase());
+      const meaning = isRegistration
+        ? 'This payment is for registering your customer account with Tsrukpe-Tota WATSAN.'
+        : isConnection
+          ? 'This payment is for the water connection service at your property.'
+          : isMeterFee
+            ? 'This payment covers the meter/service fee charged to your WATSAN account.'
+            : isWaterBill
+              ? 'This payment goes towards settling your water bill.'
+              : 'This payment has been recorded against your WATSAN customer account. Check the payment purpose on your receipt or contact the WATSAN office if you need clarification.';
+      const title = paymentFailed ? 'Payment not confirmed' : isRegistration ? 'Registration fee payment' : isConnection ? 'Water connection payment' : isMeterFee ? 'Meter fee payment' : isWaterBill ? 'Water bill payment' : 'WATSAN payment update';
+      const statusExplanation = paymentFailed
+        ? 'WATSAN has not confirmed this payment. Do not assume your bill or fee is settled until the payment is confirmed.'
+        : /success|confirm|paid|complete|record/i.test(payment.status)
+          ? 'The payment is confirmed and has been recorded.'
+          : `Current payment status: ${payment.status}.`;
+      return {
+        id: `payment-${payment.id}`, kind: 'payment' as const, title,
+        message: `${meaning} Amount: GH₵ ${Number(payment.amount).toFixed(2)}. Payment method: ${payment.method === 'mobile_money' ? 'Mobile Money' : payment.method === 'cash' ? 'Cash' : 'Card'}. ${statusExplanation}${payment.receipt_number ? ` Receipt number: ${payment.receipt_number}.` : ''}`,
+        date: new Date(payment.created_at).getTime() || 0, icon: <CreditCard size={20} />,
+      };
+    }),
     ...(accountStatus.toLowerCase().includes('disconnect') ? [{
       id: 'account-disconnected', kind: 'service' as const, title: 'Water service disconnected',
       message: 'Our records show that your WATSAN account is disconnected. Please settle all outstanding bills and contact the WATSAN office on +233 59 118 9163 to confirm reconnection.',
