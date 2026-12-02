@@ -1,16 +1,18 @@
 import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-const receiptMatch = source.match(/popup\\.document\\.write\\(\x60([\\s\\S]*?)\x60\\);/);
+const marker = 'popup.document.write(`';
+const start = source.indexOf(marker);
+const end = start < 0 ? -1 : source.indexOf('`);', start + marker.length);
 
-if (!receiptMatch) {
+if (start < 0 || end < 0) {
   console.error('Receipt safety check failed: payment receipt HTML was not found.');
   process.exit(1);
 }
 
-const receiptHtml = receiptMatch[1];
-const brokenAmount = /GH₵\\s*\\{\\s*amount\\s*\\}/;
-const brokenBalance = /GH₵\\s*\\{\\s*outstandingBalance\\./;
+const receiptHtml = source.slice(start + marker.length, end);
+const brokenAmount = /GH₵\s*\{\s*amount\s*\}/;
+const brokenBalance = /GH₵\s*\{\s*outstandingBalance\./;
 
 if (brokenAmount.test(receiptHtml) || brokenBalance.test(receiptHtml)) {
   console.error('Receipt safety check failed: a JavaScript value is being printed as literal text.');
