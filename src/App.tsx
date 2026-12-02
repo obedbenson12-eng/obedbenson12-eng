@@ -218,7 +218,7 @@ function App() {
       }).sort((a, b) => b.billing_period.localeCompare(a.billing_period)));
       setPayments((data.payments ?? []).map((item, index) => ({
         id: String(field(item, ['id', 'ID', 'Record ID'], index)),
-        amount: numberField(item, ['Amount Paid', 'amountPaid', 'Amount', 'Payment Amount']),
+        amount: numberField(item, ['Amount Paid', 'amountPaid', 'Paid Amount', 'Amount Received', 'Amount', 'Payment Amount', 'Payment Amount (GH₵)']),
         method: (() => { const method = String(field(item, ['Payment Method', 'paymentMethod'], 'Mobile Money')).toLowerCase(); return method.includes('mobile') ? 'mobile_money' : method.includes('cash') ? 'cash' : 'card'; })(),
         status: String(field(item, ['Status', 'status', 'Payment Status'], 'Confirmed')),
         receipt_number: String(field(item, ['Receipt Number', 'receiptNumber'], '')),
