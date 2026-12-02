@@ -61,3 +61,5 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Deployment workflow: publish the latest main branch build.
