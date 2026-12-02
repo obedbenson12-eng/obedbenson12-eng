@@ -574,7 +574,7 @@ function NotificationsScreen({ active, navigate, bills, payments, accountStatus,
     ...accountNotices,
     ...bills.map((bill) => ({
       id: `bill-${bill.id}`, kind: 'bill' as const, title: 'Water bill explained',
-      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Your monthly water bill'}: you used ${bill.units_consumed} unit(s) of water. Water charge: GH₵ ${bill.water_charge.toFixed(2)}. Meter/service fee: GH₵ ${bill.meter_fee.toFixed(2)}. Total bill: GH₵ ${bill.amount.toFixed(2)}. Amount paid: GH₵ ${bill.amount_paid.toFixed(2)}. Outstanding balance: GH₵ ${bill.balance.toFixed(2)}. ${bill.balance <= 0.009 ? 'This bill is fully paid.' : 'This is the amount you still need to pay.'}`,
+      message: `${bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).toLocaleDateString('en-GH', { month: 'long', year: 'numeric' }) : 'Your monthly water bill'}: you used ${bill.units_consumed} unit(s) of water. Water charge: GH₵ ${bill.water_charge.toFixed(2)}. Meter/service fee: GH₵ ${bill.meter_fee.toFixed(2)}. Total bill: GH₵ ${bill.amount.toFixed(2)}. Amount paid: GH₵ ${bill.amount_paid.toFixed(2)}. Outstanding balance: GH₵ ${bill.balance.toFixed(2)}. ${bill.balance <= 0.009 ? 'This bill is fully paid.' : ''}`,
       date: bill.billing_period ? new Date(`${bill.billing_period}T12:00:00`).getTime() : 0, icon: <Receipt size={20} />,
     })),
     ...payments.map((payment) => {
