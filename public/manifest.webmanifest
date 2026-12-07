@@ -15,16 +15,16 @@
   "theme_color": "#0d3f87",
   "icons": [
     {
-      "src": "./watsan-logo.png",
-      "sizes": "192x192",
+      "src": "./watsan-logo.png?v=2",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./watsan-logo.png",
-      "sizes": "512x512",
+      "src": "./watsan-logo.png?v=2",
+      "sizes": "1254x1254",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
