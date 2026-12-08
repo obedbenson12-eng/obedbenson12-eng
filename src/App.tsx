@@ -64,8 +64,9 @@ const initialAuthForm: AuthForm = { meterNumber: '', phoneNumber: '', code: '' }
 type PortalSession = { meterNumber: string; token: string; expiresAt: string; isDemo?: boolean; customer: { fullName: string; meterNumber: string } };
 
 function WatsanMark({ compact = false }: { compact?: boolean }) {
-  const isDecember = new Date().getMonth() === 11;
-  return <div className={`brand-mark ${compact ? 'brand-mark--compact' : ''} ${isDecember ? 'brand-mark--christmas' : ''}`} aria-label="Tsrukpe Tota Water and Sanitation"><span className="brand-logo-wrap"><img src={logoPath} alt="Tsrukpe Tota Water and Sanitation logo" />{isDecember && <span className="christmas-hat" aria-hidden="true" />}</span><div><strong>TSRUKPE TOTA</strong><small>WATER &amp; SANITATION</small></div></div>;
+  const today = new Date();
+  const showChristmasHat = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() === 1);
+  return <div className={`brand-mark ${compact ? 'brand-mark--compact' : ''} ${showChristmasHat ? 'brand-mark--christmas' : ''}`} aria-label="Tsrukpe Tota Water and Sanitation"><span className="brand-logo-wrap"><img src={logoPath} alt="Tsrukpe Tota Water and Sanitation logo" />{showChristmasHat && <span className="christmas-hat" aria-hidden="true" />}</span><div><strong>TSRUKPE TOTA</strong><small>WATER &amp; SANITATION</small></div></div>;
 }
 
 function App() {
