@@ -6390,3 +6390,56 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
   color: #e9edef !important;
   border: 1px solid #40515a !important;
 }
+
+
+/* Dark payment modal: give the WATSAN logo header and all payment controls
+   their own high-contrast treatment instead of inheriting light-mode colours. */
+.portal-shell.theme-dark .modal-card--payment > .modal-brand {
+  background: #202c33 !important;
+  border: 1px solid #3b4d56 !important;
+  border-radius: 13px !important;
+  padding: 10px 12px !important;
+}
+.portal-shell.theme-dark .modal-card--payment > .modal-brand .brand-mark {
+  color: #f1f5f7 !important;
+}
+.portal-shell.theme-dark .modal-card--payment > .modal-brand .brand-mark strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.portal-shell.theme-dark .modal-card--payment > .modal-brand .brand-mark small {
+  color: #b8c8d0 !important;
+  opacity: 1 !important;
+}
+.portal-shell.theme-dark .modal-card--payment > .modal-brand .brand-mark img {
+  background: #ffffff !important;
+  border: 2px solid rgba(255,255,255,.85) !important;
+  flex: 0 0 auto !important;
+}
+.portal-shell.theme-dark .modal-card--payment > .eyebrow {
+  color: #80c9f2 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-full-button:hover,
+.portal-shell.theme-dark .modal-card--payment .payment-full-button:focus-visible {
+  background: #31566b !important;
+  border-color: #80c9f2 !important;
+  color: #ffffff !important;
+  outline: 2px solid rgba(128,201,242,.28) !important;
+}
+.portal-shell.theme-dark .modal-card--payment .button--primary:hover,
+.portal-shell.theme-dark .modal-card--payment .button--primary:focus-visible {
+  background: #0b8bd3 !important;
+  border-color: #70c8f5 !important;
+  color: #ffffff !important;
+  outline: 2px solid rgba(112,200,245,.28) !important;
+}
+.portal-shell.theme-dark .modal-card--payment .modal-close:hover,
+.portal-shell.theme-dark .modal-card--payment .modal-close:focus-visible {
+  background: #354750 !important;
+  color: #ffffff !important;
+  border-color: #80c9f2 !important;
+  outline: 2px solid rgba(128,201,242,.25) !important;
+}
+.portal-shell.theme-dark .modal-card--payment button:focus-visible {
+  outline-offset: 2px !important;
+}
