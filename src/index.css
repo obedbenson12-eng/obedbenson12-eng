@@ -6280,3 +6280,113 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 .portal-shell.theme-dark .bottom-nav.bottom-nav--spotlight-visible .nav-button--active svg {
   color: #0d4f91 !important;
 }
+
+
+/* Payment modal dark-mode readability: make every payment action and amount
+   legible against the dark modal, including labels, bill rows and helper notes. */
+.portal-shell.theme-dark .modal-card--payment {
+  background: #111b21 !important;
+  color: #e9edef !important;
+  border: 1px solid #35464f !important;
+}
+.portal-shell.theme-dark .modal-card--payment :is(h1,h2,h3,strong,b,label,.payment-bill-list-heading span,.payment-total-row span) {
+  color: #f1f5f7 !important;
+}
+.portal-shell.theme-dark .modal-card--payment :is(.modal-copy,.payment-bill-row small,.payment-summary small,.secure-note,.payment-empty-state span,.payment-disconnected-note span) {
+  color: #b8c5cc !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-bill-list {
+  background: #17232a !important;
+  border: 1px solid #35464f !important;
+  border-radius: 14px !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-bill-row {
+  background: #202c33 !important;
+  color: #f1f5f7 !important;
+  border-color: #35464f !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-bill-row b,
+.portal-shell.theme-dark .modal-card--payment .payment-total-row strong {
+  color: #ffffff !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-total-row {
+  border-color: #40515a !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-amount-label {
+  display: grid !important;
+  gap: 8px !important;
+  color: #e9edef !important;
+  font-weight: 700 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-amount-input {
+  min-height: 48px !important;
+  padding: 12px 14px !important;
+  background: #0b141a !important;
+  color: #ffffff !important;
+  border: 1px solid #52636c !important;
+  border-radius: 11px !important;
+  opacity: 1 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-amount-input:focus {
+  border-color: #63b7e8 !important;
+  outline: 2px solid rgba(99,183,232,.22) !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-full-button {
+  min-height: 46px !important;
+  background: #263d4b !important;
+  color: #ffffff !important;
+  border: 1px solid #47718a !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-summary {
+  background: #202c33 !important;
+  color: #e9edef !important;
+  border: 1px solid #35464f !important;
+  border-radius: 12px !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-summary strong {
+  color: #ffffff !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-disconnected-note {
+  background: #3b3020 !important;
+  color: #ffe3b0 !important;
+  border: 1px solid #705a32 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-disconnected-note :is(strong,span) {
+  color: #ffe3b0 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .form-error {
+  background: #48252a !important;
+  color: #ffd5d8 !important;
+  border: 1px solid #71363e !important;
+}
+.portal-shell.theme-dark .modal-card--payment .button--primary {
+  min-height: 50px !important;
+  background: #0876b8 !important;
+  color: #ffffff !important;
+  border: 1px solid #2795d4 !important;
+  opacity: 1 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .button--primary:disabled {
+  background: #344b59 !important;
+  color: #c5d0d6 !important;
+  border-color: #52636c !important;
+  opacity: 1 !important;
+}
+.portal-shell.theme-dark .modal-card--payment .secure-note {
+  color: #b8c5cc !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-empty-state {
+  background: #202c33 !important;
+  color: #e9edef !important;
+  border: 1px solid #35464f !important;
+}
+.portal-shell.theme-dark .modal-card--payment .payment-empty-state :is(strong,span) {
+  color: #e9edef !important;
+}
+.portal-shell.theme-dark .modal-card--payment .modal-close {
+  background: #26343b !important;
+  color: #e9edef !important;
+  border: 1px solid #40515a !important;
+}
