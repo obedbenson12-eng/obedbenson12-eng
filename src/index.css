@@ -6606,10 +6606,58 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 }
 .portal-shell.theme-dark .quick-grid .quick-action :is(strong,span,svg) { color: #e9edef !important; }
 
-/* Seasonal Christmas decoration: automatically shown during December only. */
-.brand-logo-wrap { position: relative; display: inline-flex; flex: 0 0 auto; line-height: 0; }
+
+/* Refined seasonal Santa hat: restrained proportions, clean silhouette, and consistent placement. */
+.brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
 .brand-logo-wrap > img { display: block; }
-.christmas-hat { position: absolute; z-index: 2; width: 30px; height: 29px; top: -10px; right: 0; transform: rotate(22deg); pointer-events: none; }
-.christmas-hat::before { content: ''; position: absolute; inset: 0 3px 5px 3px; background: linear-gradient(145deg, #ef4444, #b91c1c); clip-path: polygon(0 100%, 100% 100%, 76% 0); filter: drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
-.christmas-hat::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 7px; border-radius: 8px; background: #fff; box-shadow: 19px -22px 0 -1px #fff; }
-.brand-mark--compact .christmas-hat { width: 23px; height: 23px; top: -8px; }
+.christmas-hat {
+  position: absolute;
+  z-index: 2;
+  width: 29px;
+  height: 28px;
+  top: -8px;
+  right: -1px;
+  transform: rotate(19deg);
+  transform-origin: 70% 85%;
+  pointer-events: none;
+}
+.christmas-hat::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 1px;
+  bottom: 6px;
+  background: linear-gradient(145deg, #e53935 4%, #c62828 72%, #a91f24 100%);
+  clip-path: polygon(0 100%, 100% 100%, 76% 12%, 66% 0, 57% 18%, 42% 36%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18));
+}
+.christmas-hat::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 3px;
+  bottom: 2px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, #edf1f4 100%);
+  box-shadow: 19px -21px 0 -1px #fff, 19px -21px 0 0 rgba(0,0,0,.06);
+}
+.brand-mark--compact .christmas-hat {
+  width: 22px;
+  height: 22px;
+  top: -6px;
+  right: -1px;
+}
+@media (min-width: 700px) {
+  .welcome-shell .christmas-hat {
+    width: 37px;
+    height: 35px;
+    top: -10px;
+  }
+}
