@@ -5963,3 +5963,23 @@ body:has(.portal-shell) {
     font-size: 9px !important;
   }
 }
+
+
+/* About WATSAN page intentionally uses a clean solid surface,
+   without the global water-splash background. */
+.portal-shell.portal-shell--about {
+  background: #f7fbff !important;
+  background-image: none !important;
+}
+.portal-shell.portal-shell--about::before {
+  display: none !important;
+  content: none !important;
+}
+.portal-shell.portal-shell--about .portal-content {
+  background: transparent !important;
+  background-image: none !important;
+}
+body:has(.portal-shell.portal-shell--about) {
+  background: #f7fbff !important;
+  background-image: none !important;
+}
