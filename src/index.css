@@ -6443,3 +6443,221 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 .portal-shell.theme-dark .modal-card--payment button:focus-visible {
   outline-offset: 2px !important;
 }
+
+
+/* Full-page dark-mode audit: support, records, profile, security,
+   notifications, About WATSAN and every expandable/action state. */
+.portal-shell.theme-dark :is(
+  .avatar,.managed-avatar,.support-icon,.about-card-icon,.about-contact-icon,
+  .about-service-group-mark,.about-hero-mark,.about-detail-symbol,
+  .statement-icon,.notification-detail-icon,.notification-live-icon,
+  .faq-chat-avatar,.activity-icon,.empty-account-icon,.security-status-icon
+) {
+  background: #263943 !important;
+  color: #8bd0f4 !important;
+  border-color: #405761 !important;
+}
+.portal-shell.theme-dark :is(
+  .about-intro-grid,.about-purpose-grid,.about-purpose-card,.about-contact-panel,
+  .about-service-group,.about-team-group,.about-team-member,.about-service-item,
+  .about-interactive-card,.about-detail-body,.about-detail-extra,
+  .about-location-note,.about-contact-actions,.about-section-heading,
+  .about-services-section,.about-team-section,.about-purpose-card--mission,
+  .about-purpose-card--vision
+) {
+  background: #111b21 !important;
+  color: #e9edef !important;
+  border-color: #293941 !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,.16) !important;
+}
+.portal-shell.theme-dark :is(
+  .about-screen h1,.about-screen h2,.about-screen h3,.about-screen h4,
+  .about-screen strong,.about-screen b,.about-screen span,
+  .about-intro-copy p,.about-purpose-card p,.about-contact-copy p,
+  .about-detail-body p,.about-detail-extra p,.about-team-member p,
+  .about-service-item p
+) { color: #e9edef !important; }
+.portal-shell.theme-dark :is(
+  .about-screen p,.about-screen small,.about-kicker,.about-section-label,
+  .about-card-hint,.about-hero-meta,.about-team-group-heading,
+  .about-service-group-heading,.about-contact-copy small
+) { color: #aebac1 !important; }
+.portal-shell.theme-dark .about-hero {
+  background: linear-gradient(135deg,#102b3d,#123f5d 58%,#111b21) !important;
+  color: #fff !important;
+  border-color: #29495a !important;
+}
+.portal-shell.theme-dark .about-hero :is(h1,p,span,em,strong,small) { color: #fff !important; }
+.portal-shell.theme-dark .about-hero-wave { opacity: .18 !important; }
+.portal-shell.theme-dark :is(.about-team-index,.about-service-number,.about-service-count,.about-team-count) {
+  color: #80c9f2 !important;
+}
+.portal-shell.theme-dark :is(.about-detail-divider,.about-team-group-line) {
+  border-color: #354750 !important;
+  background: #354750 !important;
+}
+.portal-shell.theme-dark :is(.about-service-arrow,.about-detail-close,.about-detail-done) {
+  background: #263943 !important;
+  color: #e9edef !important;
+  border-color: #405761 !important;
+}
+.portal-shell.theme-dark .about-detail-overlay { background: rgba(0,0,0,.78) !important; }
+
+.portal-shell.theme-dark :is(
+  .notifications-list,.statement-list,.reading-list,.security-actions
+) { color: #e9edef !important; }
+.portal-shell.theme-dark :is(
+  .notification-card,.notification-item,.notification-row,
+  .notification-card-button,.statement-card,.reading-row,
+  .profile-detail-row,.security-actions .setting-row,
+  .support-list .help-item,.drawer-item
+) {
+  background: #17232a !important;
+  color: #e9edef !important;
+  border-color: #354750 !important;
+}
+.portal-shell.theme-dark :is(
+  .notification-card :is(h2,h3,strong,b,span,p,small),
+  .notification-card-button :is(strong,span,p,small),
+  .notification-detail-modal :is(h1,h2,h3,strong,b,span,p,small),
+  .notification-live-popup :is(h1,h2,h3,strong,b,span,p,small),
+  .notification-detail-message,.notification-live-copy,
+  .notification-detail-date,.bill-history-note,
+  .profile-detail-row strong,.profile-detail-row span,
+  .statement-details :is(strong,span,small),
+  .reading-row :is(span,strong),.managed-profile-copy :is(strong,p)
+) { color: #e9edef !important; }
+.portal-shell.theme-dark :is(
+  .notification-detail-message,.notification-live-copy,
+  .notification-detail-date,.bill-history-note,
+  .managed-profile-copy p,.profile-detail-row span,
+  .statement-details span,.statement-details small
+) { color: #aebac1 !important; }
+.portal-shell.theme-dark :is(.notifications-empty,.activity-empty,.empty-account) {
+  background: #111b21 !important;
+  color: #c5d0d6 !important;
+  border-color: #354750 !important;
+}
+.portal-shell.theme-dark :is(.notification-badge,.bill-status--partial) {
+  background: #684c20 !important;
+  color: #ffe2a8 !important;
+  border-color: #8a6b31 !important;
+}
+.portal-shell.theme-dark .bill-history-note {
+  background: #202c33 !important;
+  border-color: #354750 !important;
+}
+.portal-shell.theme-dark :is(.download-button,.mini-icon,.circle-arrow,.balance-refresh,.icon-button) {
+  background: #263943 !important;
+  color: #e9edef !important;
+  border: 1px solid #405761 !important;
+}
+.portal-shell.theme-dark :is(.download-button,.mini-icon,.circle-arrow,.balance-refresh,.icon-button):hover {
+  background: #354c58 !important;
+  color: #fff !important;
+}
+.portal-shell.theme-dark .mini-icon--gold {
+  background: #47391f !important;
+  color: #ffdf9a !important;
+  border-color: #79602e !important;
+}
+.portal-shell.theme-dark .status-pip { background: #6ed6a9 !important; }
+.portal-shell.theme-dark .paid-dot { background: #69d6ae !important; }
+.portal-shell.theme-dark .notification-unread-dot { background: #63b7e8 !important; }
+.portal-shell.theme-dark .notification-read-confirm {
+  background: #164b3a !important;
+  color: #b8f2d7 !important;
+  border-color: #267457 !important;
+}
+.portal-shell.theme-dark :is(.emergency-phone-link,.faq-contact-link) {
+  color: #80c9f2 !important;
+}
+.portal-shell.theme-dark .security-signout {
+  background: #3b2529 !important;
+  border-color: #704047 !important;
+  color: #ffd5d8 !important;
+}
+.portal-shell.theme-dark .security-signout strong,
+.portal-shell.theme-dark .security-signout svg { color: #ffd5d8 !important; }
+.portal-shell.theme-dark .managed-upload-link,
+.portal-shell.theme-dark .managed-remove-link,
+.portal-shell.theme-dark .text-button {
+  color: #80c9f2 !important;
+}
+.portal-shell.theme-dark .signout-button {
+  background: #3b2529 !important;
+  color: #ffd5d8 !important;
+  border: 1px solid #704047 !important;
+}
+.portal-shell.theme-dark .toast {
+  background: #263943 !important;
+  color: #fff !important;
+  border: 1px solid #405761 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35) !important;
+}
+.portal-shell.theme-dark :is(.field-hint,.settings-note,.form-error) {
+  line-height: 1.5 !important;
+}
+.portal-shell.theme-dark .form-error {
+  background: #48252a !important;
+  color: #ffd5d8 !important;
+  border: 1px solid #71363e !important;
+}
+.portal-shell.theme-dark :is(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid #80c9f2 !important;
+  outline-offset: 3px !important;
+}
+.portal-shell.theme-dark button:disabled {
+  opacity: .72 !important;
+  cursor: not-allowed !important;
+}
+.portal-shell.theme-dark .drawer-backdrop { background: rgba(0,0,0,.72) !important; }
+.portal-shell.theme-dark .drawer-head,
+.portal-shell.theme-dark .drawer-bottom {
+  border-color: #293941 !important;
+}
+.portal-shell.theme-dark .drawer-item--muted { color: #aebac1 !important; }
+.portal-shell.theme-dark .faq-question-bubble {
+  background: #202c33 !important;
+  color: #e9edef !important;
+  border: 1px solid #354750 !important;
+}
+.portal-shell.theme-dark .faq-question-bubble.is-active {
+  background: #173c50 !important;
+  color: #fff !important;
+  border-color: #397a9a !important;
+}
+.portal-shell.theme-dark .faq-answer-bubble {
+  background: #183a31 !important;
+  color: #e9edef !important;
+  border: 1px solid #2e6553 !important;
+}
+.portal-shell.theme-dark .faq-answer-bubble p,
+.portal-shell.theme-dark .faq-answer-label { color: #d9eee5 !important; }
+.portal-shell.theme-dark .faq-chat-welcome,
+.portal-shell.theme-dark .faq-answer-row { color: #e9edef !important; }
+.portal-shell.theme-dark .faq-contact-link { border-color: #354750 !important; }
+.portal-shell.theme-dark .payment-total-row,
+.portal-shell.theme-dark .bill-history-total,
+.portal-shell.theme-dark .usage-cost {
+  border-color: #354750 !important;
+}
+.portal-shell.theme-dark .usage-highlight {
+  background: #173c50 !important;
+  color: #fff !important;
+  border: 1px solid #397a9a !important;
+}
+.portal-shell.theme-dark .usage-highlight :is(strong,span) { color: #fff !important; }
+.portal-shell.theme-dark .usage-cost--total {
+  background: #172b35 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+}
+.portal-shell.theme-dark .usage-cost--total :is(span,strong) { color: #fff !important; }
+.portal-shell.theme-dark .quick-grid .quick-action {
+  background: #17232a !important;
+  color: #e9edef !important;
+  border: 1px solid #354750 !important;
+}
+.portal-shell.theme-dark .quick-grid .quick-action :is(strong,span,svg) { color: #e9edef !important; }
