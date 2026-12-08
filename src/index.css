@@ -6685,3 +6685,65 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
     text-align: center !important;
   }
 }
+
+
+/* Final landscape alignment override. Do not limit this to narrow CSS widths:
+   some rotated Android browsers report a wider viewport than expected. */
+@media (orientation: landscape) and (max-height: 760px) {
+  .watsan-login-professional {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    padding-left: max(18px, env(safe-area-inset-left)) !important;
+    padding-right: max(18px, env(safe-area-inset-right)) !important;
+  }
+
+  .watsan-login-professional .watsan-professional-main {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .watsan-login-professional .watsan-customer-access-copy {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 14px !important;
+    padding: 0 8px !important;
+    text-align: center !important;
+  }
+
+  .watsan-login-professional .watsan-customer-access-copy h1 {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 6px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(17px, 3vw, 25px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: .08em !important;
+  }
+
+  .watsan-login-professional .watsan-customer-access-copy p {
+    width: 100% !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  .watsan-login-professional .watsan-professional-actions,
+  .watsan-login-professional .watsan-professional-trust {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
