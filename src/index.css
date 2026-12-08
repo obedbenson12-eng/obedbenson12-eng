@@ -6007,3 +6007,20 @@ body:has(.portal-shell.portal-shell--about) {
 .portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active span {
   margin-top: -15px !important;
 }
+
+
+/* When the spotlight is hidden, keep every navigation icon visible
+   against the blue dock. The active icon turns blue only inside the
+   white spotlight while it is visible. */
+.portal-shell .bottom-nav:not(.bottom-nav--spotlight-visible) .nav-button svg {
+  color: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+.portal-shell .bottom-nav:not(.bottom-nav--spotlight-visible) .nav-button--active svg {
+  color: #fff !important;
+}
+.portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active svg {
+  color: #0d4f91 !important;
+}
