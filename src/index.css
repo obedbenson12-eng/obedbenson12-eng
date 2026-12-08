@@ -6607,7 +6607,7 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 .portal-shell.theme-dark .quick-grid .quick-action :is(strong,span,svg) { color: #e9edef !important; }
 
 
-/* Refined seasonal Santa hat: restrained proportions, clean silhouette, and consistent placement. */
+/* Clean, more visible Santa hat with balanced sizing across logo variants. */
 .brand-logo-wrap {
   position: relative;
   display: inline-flex;
@@ -6618,46 +6618,48 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 .christmas-hat {
   position: absolute;
   z-index: 2;
-  width: 29px;
-  height: 28px;
-  top: -8px;
-  right: -1px;
-  transform: rotate(19deg);
-  transform-origin: 70% 85%;
+  width: 42px;
+  height: 40px;
+  top: -13px;
+  right: -3px;
+  transform: rotate(17deg);
+  transform-origin: 72% 88%;
   pointer-events: none;
 }
 .christmas-hat::before {
   content: '';
   position: absolute;
-  left: 5px;
-  right: 5px;
+  left: 7px;
+  right: 6px;
   top: 1px;
-  bottom: 6px;
-  background: linear-gradient(145deg, #e53935 4%, #c62828 72%, #a91f24 100%);
-  clip-path: polygon(0 100%, 100% 100%, 76% 12%, 66% 0, 57% 18%, 42% 36%);
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18));
+  bottom: 8px;
+  background: linear-gradient(145deg, #f04440 0%, #d52d2d 68%, #b82027 100%);
+  clip-path: polygon(0 100%, 100% 100%, 77% 20%, 68% 4%, 59% 20%, 43% 43%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
 }
 .christmas-hat::after {
   content: '';
   position: absolute;
-  left: 2px;
-  right: 3px;
-  bottom: 2px;
-  height: 7px;
+  left: 3px;
+  right: 4px;
+  bottom: 3px;
+  height: 9px;
   border-radius: 999px;
   background: linear-gradient(180deg, #fff 0%, #edf1f4 100%);
-  box-shadow: 19px -21px 0 -1px #fff, 19px -21px 0 0 rgba(0,0,0,.06);
+  box-shadow: 27px -28px 0 -1px #fff, 27px -28px 0 0 rgba(0,0,0,.07);
 }
 .brand-mark--compact .christmas-hat {
-  width: 22px;
-  height: 22px;
-  top: -6px;
-  right: -1px;
+  width: 32px;
+  height: 30px;
+  top: -9px;
+  right: -2px;
 }
 @media (min-width: 700px) {
   .welcome-shell .christmas-hat {
-    width: 37px;
-    height: 35px;
-    top: -10px;
+    width: 48px;
+    height: 46px;
+    top: -15px;
+    right: -4px;
   }
+}
 }
