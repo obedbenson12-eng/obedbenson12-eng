@@ -6024,3 +6024,84 @@ body:has(.portal-shell.portal-shell--about) {
 .portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active svg {
   color: #0d4f91 !important;
 }
+
+/* Complete dark-mode pass: darken the entire customer page and preserve readable
+   contrast across screens, cards, forms, dialogs and text added by later features. */
+.portal-shell.theme-dark {
+  background: #0b1422 !important;
+  color: #e8f0fa !important;
+  color-scheme: dark !important;
+}
+body:has(.portal-shell.theme-dark) {
+  background: #0b1422 !important;
+  background-image: none !important;
+}
+.portal-shell.theme-dark::before {
+  background: #0b1422 !important;
+  background-image: none !important;
+}
+.portal-shell.theme-dark .portal-content,
+.portal-shell.theme-dark .screen-stack,
+.portal-shell.theme-dark .overview-screen,
+.portal-shell.theme-dark .about-screen,
+.portal-shell.theme-dark .page-intro,
+.portal-shell.theme-dark .screen-section {
+  background: transparent !important;
+  color: #e8f0fa !important;
+}
+.portal-shell.theme-dark :is(h1,h2,h3,h4,h5,p,span,small,strong,b,label,li,dt,dd,div) {
+  color: inherit;
+}
+.portal-shell.theme-dark :is(.eyebrow,.muted,.subtext,.description,.helper-text,time,small) {
+  color: #aebed1 !important;
+}
+.portal-shell.theme-dark :is(
+  [class*="card"], [class*="panel"], [class*="list"], [class*="item"],
+  [class*="row"], [class*="form"], [class*="modal"], [class*="sheet"],
+  [class*="history"], [class*="detail"], [class*="summary"], [class*="notice"],
+  [class*="banner"], [class*="box"]
+):not(.account-holder-card):not(.bottom-nav):not(.nav-button) {
+  background-color: #172538 !important;
+  border-color: #30445c !important;
+  color: #e8f0fa !important;
+}
+.portal-shell.theme-dark :is(input,select,textarea) {
+  background: #0d1b2b !important;
+  color: #f1f6fc !important;
+  border-color: #405671 !important;
+  color-scheme: dark;
+}
+.portal-shell.theme-dark :is(input,select,textarea)::placeholder {
+  color: #91a5bb !important;
+  opacity: 1;
+}
+.portal-shell.theme-dark :is(button,[role="button"]) {
+  color: inherit;
+}
+.portal-shell.theme-dark :is(.topbar,.drawer,.drawer-profile,.setting-row,.help-item,.quick-action) {
+  background-color: #132238 !important;
+  border-color: #30445c !important;
+}
+.portal-shell.theme-dark .account-holder-card {
+  background: #0d3f87 !important;
+  color: #fff !important;
+}
+.portal-shell.theme-dark .account-holder-card :is(h1,h2,h3,p,span,small,strong,b) {
+  color: #fff !important;
+}
+.portal-shell.theme-dark .bottom-nav {
+  background: #0d4f91 !important;
+  border-color: #0b477f !important;
+}
+.portal-shell.theme-dark .bottom-nav .nav-button,
+.portal-shell.theme-dark .bottom-nav .nav-button--active,
+.portal-shell.theme-dark .bottom-nav .nav-button span {
+  color: #fff !important;
+}
+.portal-shell.theme-dark .bottom-nav .nav-button--active svg {
+  color: #0d4f91 !important;
+}
+.portal-shell.theme-dark .bill-status--paid { background: #164b3a !important; color: #b8f2d7 !important; }
+.portal-shell.theme-dark .bill-status--owing { background: #583b25 !important; color: #ffe0bd !important; }
+.portal-shell.theme-dark .notification-unread-dot { background: #55b5ff !important; }
+
