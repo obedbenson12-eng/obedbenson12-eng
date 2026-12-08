@@ -6747,3 +6747,40 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
     margin-right: auto !important;
   }
 }
+
+
+/* Correct the actual heading selector used by the Welcome component.
+   The heading was inheriting the old left-aligned professional-main h1 rule. */
+@media (orientation: landscape) and (max-height: 800px) {
+  .watsan-login-professional .watsan-professional-main {
+    width: 100% !important;
+    max-width: none !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .watsan-login-professional .watsan-professional-main .watsan-customer-access-copy {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    align-self: stretch !important;
+    margin: 0 auto 14px !important;
+    text-align: center !important;
+  }
+
+  .watsan-login-professional .watsan-professional-main .watsan-customer-access-copy h1 {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 6px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  .watsan-login-professional .watsan-professional-main .watsan-customer-access-copy p {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+}
