@@ -104,7 +104,10 @@ function WatsanMark({ compact = false }: { compact?: boolean }) {
       <span className="brand-logo-wrap">
         <img src={logoPath} alt="Tsrukpe Tota Water and Sanitation logo" />
         {showChristmasHat && (
-          <span className="christmas-hat" aria-hidden="true" />
+          <span className="christmas-decorations" aria-hidden="true">
+            <span className="christmas-tree">🎄</span>
+            <span className="christmas-gift">🎁</span>
+          </span>
         )}
       </span>
       <div>
