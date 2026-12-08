@@ -6605,3 +6605,11 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
   border: 1px solid #354750 !important;
 }
 .portal-shell.theme-dark .quick-grid .quick-action :is(strong,span,svg) { color: #e9edef !important; }
+
+/* Seasonal Christmas decoration: automatically shown during December only. */
+.brand-logo-wrap { position: relative; display: inline-flex; flex: 0 0 auto; line-height: 0; }
+.brand-logo-wrap > img { display: block; }
+.christmas-hat { position: absolute; z-index: 2; width: 30px; height: 29px; top: -10px; right: 0; transform: rotate(22deg); pointer-events: none; }
+.christmas-hat::before { content: ''; position: absolute; inset: 0 3px 5px 3px; background: linear-gradient(145deg, #ef4444, #b91c1c); clip-path: polygon(0 100%, 100% 100%, 76% 0); filter: drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
+.christmas-hat::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 7px; border-radius: 8px; background: #fff; box-shadow: 19px -22px 0 -1px #fff; }
+.brand-mark--compact .christmas-hat { width: 23px; height: 23px; top: -8px; }
