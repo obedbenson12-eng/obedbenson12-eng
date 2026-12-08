@@ -843,7 +843,7 @@ function AccountScreen({ displayName, email, showToast, signOut, navigate }: { d
       <ChevronRight size={18} />
     </section>
     {photoError && <p className="form-error" role="alert">{photoError}</p>}
-    <p className="settings-note">Your picture is currently saved in this browser on this device. It is not yet synchronised with the WATSAN management database.</p>
+    
     <div className="settings-list"><SettingRow icon={UserRound} title="Personal details" onClick={() => navigate('personal')} /><SettingRow icon={Bell} title="Notifications" onClick={() => navigate('notifications')} /><SettingRow icon={ShieldCheck} title="Security and privacy" onClick={() => navigate('security')} /><SettingRow icon={Info} title="About WATSAN" onClick={() => navigate('about')} /></div>
     <button className="signout-button" onClick={signOut}><LogOut size={18} /> Sign out</button>
   </div>;
