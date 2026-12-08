@@ -5983,3 +5983,27 @@ body:has(.portal-shell.portal-shell--about) {
   background: #f7fbff !important;
   background-image: none !important;
 }
+
+
+/* Spotlight circle appears only briefly after a customer taps the bottom nav. */
+.portal-shell .bottom-nav .nav-button--active::before {
+  opacity: 0 !important;
+  transition: opacity .22s ease, transform .22s ease !important;
+}
+.portal-shell .bottom-nav .nav-button--active svg {
+  transform: none !important;
+  transition: transform .22s ease, color .22s ease !important;
+}
+.portal-shell .bottom-nav .nav-button--active span {
+  margin-top: 0 !important;
+  transition: margin .22s ease !important;
+}
+.portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active::before {
+  opacity: 1 !important;
+}
+.portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active svg {
+  transform: translateY(-17px) scale(1.02) !important;
+}
+.portal-shell .bottom-nav.bottom-nav--spotlight-visible .nav-button--active span {
+  margin-top: -15px !important;
+}
