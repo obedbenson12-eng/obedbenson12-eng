@@ -78,6 +78,12 @@ function App() {
   });
   const [authLoading, setAuthLoading] = useState(false);
   const [screen, setScreen] = useState<Screen>('home');
+  const [spotlightInteraction, setSpotlightInteraction] = useState(0);
+  useEffect(() => {
+    if (!spotlightInteraction) return;
+    const timer = window.setTimeout(() => setSpotlightInteraction(0), 2500);
+    return () => window.clearTimeout(timer);
+  }, [spotlightInteraction]);
   const [modal, setModal] = useState<Modal>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => { try { return localStorage.getItem('watsan_theme') === 'dark'; } catch { return false; } });
@@ -297,7 +303,7 @@ function App() {
         {screen === 'security' && <SecurityScreen session={session} customer={ziteData?.customer ?? null} signOut={signOut} />}
       </>}
     </main>
-    <nav className="bottom-nav" aria-label="Main navigation"><NavButton icon={Home} label="Home" active={screen === 'home'} onClick={() => navigate('home')} /><NavButton icon={MessageSquare} label="Help" active={screen === 'help'} onClick={() => navigate('help')} /><NavButton icon={Settings} label="Settings" active={screen === 'account' || screen === 'personal' || screen === 'notifications' || screen === 'security'} onClick={() => navigate('account')} /></nav>
+    <nav className={`bottom-nav${spotlightInteraction ? " bottom-nav--spotlight-visible" : ""}`} aria-label="Main navigation"><NavButton icon={Home} label="Home" active={screen === 'home'} onClick={() => { setSpotlightInteraction((value) => value + 1); navigate('home'); }} /><NavButton icon={MessageSquare} label="Help" active={screen === 'help'} onClick={() => { setSpotlightInteraction((value) => value + 1); navigate('help'); }} /><NavButton icon={Settings} label="Settings" active={screen === 'account' || screen === 'personal' || screen === 'notifications' || screen === 'security'} onClick={() => { setSpotlightInteraction((value) => value + 1); navigate('account'); }} /></nav>
     {drawerOpen && <Drawer close={() => setDrawerOpen(false)} items={menuItems} navigate={navigate} displayName={displayName} email={session.meterNumber} signOut={signOut} />}
     {modal && <ModalContent modal={modal} bills={bills} accountStatus={account?.status ?? ''} close={() => setModal(null)} setModal={setModal} navigate={navigate} onLogin={handleLogin} onPayment={async (requestedAmount) => {
       if (!session || !account || !Number.isFinite(requestedAmount) || requestedAmount <= 0) return false;
