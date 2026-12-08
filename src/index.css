@@ -6258,3 +6258,25 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
   outline: 2px solid #63b7e8 !important;
   outline-offset: 2px;
 }
+
+
+/* Dark mode: keep the active floating navigation spotlight perfectly circular.
+   The button itself stays transparent so no square white tile appears behind it. */
+.portal-shell.theme-dark .bottom-nav .nav-button--active {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.portal-shell.theme-dark .bottom-nav.bottom-nav--spotlight-visible .nav-button--active::before {
+  width: 48px !important;
+  height: 48px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 4px solid #111b21 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.28) !important;
+}
+.portal-shell.theme-dark .bottom-nav.bottom-nav--spotlight-visible .nav-button--active svg {
+  color: #0d4f91 !important;
+}
