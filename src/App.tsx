@@ -63,10 +63,56 @@ const logoPath = `${import.meta.env.BASE_URL}watsan-logo.png`;
 const initialAuthForm: AuthForm = { meterNumber: '', phoneNumber: '', code: '' };
 type PortalSession = { meterNumber: string; token: string; expiresAt: string; isDemo?: boolean; customer: { fullName: string; meterNumber: string } };
 
+// Show the seasonal logo decoration from December 1 through January 1.
+function isChristmasHatPeriod(date = new Date()) {
+  const month = date.getMonth();
+  const day = date.getDate();
+
+  return month === 11 || (month === 0 && day === 1);
+}
+
+// Re-check at local midnight so the hat disappears on January 2
+// even when the customer portal stays open in the browser.
+function useChristmasHatVisibility() {
+  const [isVisible, setIsVisible] = useState(() => isChristmasHatPeriod());
+
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1
+    );
+    const timeout = window.setTimeout(() => {
+      setIsVisible(isChristmasHatPeriod());
+    }, nextMidnight.getTime() - now.getTime() + 50);
+
+    return () => window.clearTimeout(timeout);
+  }, [isVisible]);
+
+  return isVisible;
+}
+
 function WatsanMark({ compact = false }: { compact?: boolean }) {
-  const today = new Date();
-  const showChristmasHat = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() === 1);
-  return <div className={`brand-mark ${compact ? 'brand-mark--compact' : ''} ${showChristmasHat ? 'brand-mark--christmas' : ''}`} aria-label="Tsrukpe Tota Water and Sanitation"><span className="brand-logo-wrap"><img src={logoPath} alt="Tsrukpe Tota Water and Sanitation logo" />{showChristmasHat && <span className="christmas-hat" aria-hidden="true" />}</span><div><strong>TSRUKPE TOTA</strong><small>WATER &amp; SANITATION</small></div></div>;
+  const showChristmasHat = useChristmasHatVisibility();
+
+  return (
+    <div
+      className={`brand-mark ${compact ? 'brand-mark--compact' : ''} ${showChristmasHat ? 'brand-mark--christmas' : ''}`}
+      aria-label="Tsrukpe Tota Water and Sanitation"
+    >
+      <span className="brand-logo-wrap">
+        <img src={logoPath} alt="Tsrukpe Tota Water and Sanitation logo" />
+        {showChristmasHat && (
+          <span className="christmas-hat" aria-hidden="true" />
+        )}
+      </span>
+      <div>
+        <strong>TSRUKPE TOTA</strong>
+        <small>WATER &amp; SANITATION</small>
+      </div>
+    </div>
+  );
 }
 
 function App() {
