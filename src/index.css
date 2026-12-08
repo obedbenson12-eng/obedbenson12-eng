@@ -6607,7 +6607,7 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
 .portal-shell.theme-dark .quick-grid .quick-action :is(strong,span,svg) { color: #e9edef !important; }
 
 
-/* Clean, more visible Santa hat with balanced sizing across logo variants. */
+/* Seasonal Christmas tree and gift accents beside the WATSAN logo. */
 .brand-logo-wrap {
   position: relative;
   display: inline-flex;
@@ -6615,50 +6615,27 @@ body:has(.portal-shell.theme-dark.portal-shell--about) {
   line-height: 0;
 }
 .brand-logo-wrap > img { display: block; }
-.christmas-hat {
+.christmas-decorations {
   position: absolute;
   z-index: 2;
-  width: 42px;
-  height: 40px;
-  top: -13px;
-  right: -3px;
-  transform: rotate(17deg);
-  transform-origin: 72% 88%;
+  right: -25px;
+  bottom: -8px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+  line-height: 1;
   pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .16));
 }
-.christmas-hat::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  right: 6px;
-  top: 1px;
-  bottom: 8px;
-  background: linear-gradient(145deg, #f04440 0%, #d52d2d 68%, #b82027 100%);
-  clip-path: polygon(0 100%, 100% 100%, 77% 20%, 68% 4%, 59% 20%, 43% 43%);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+.christmas-tree { font-size: 25px; }
+.christmas-gift { font-size: 19px; margin-left: -5px; }
+.brand-mark--compact .christmas-decorations {
+  right: -19px;
+  bottom: -6px;
 }
-.christmas-hat::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  right: 4px;
-  bottom: 3px;
-  height: 9px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fff 0%, #edf1f4 100%);
-  box-shadow: 27px -28px 0 -1px #fff, 27px -28px 0 0 rgba(0,0,0,.07);
-}
-.brand-mark--compact .christmas-hat {
-  width: 32px;
-  height: 30px;
-  top: -9px;
-  right: -2px;
-}
+.brand-mark--compact .christmas-tree { font-size: 19px; }
+.brand-mark--compact .christmas-gift { font-size: 15px; }
 @media (min-width: 700px) {
-  .welcome-shell .christmas-hat {
-    width: 48px;
-    height: 46px;
-    top: -15px;
-    right: -4px;
-  }
+  .welcome-shell .christmas-tree { font-size: 29px; }
+  .welcome-shell .christmas-gift { font-size: 22px; }
 }
